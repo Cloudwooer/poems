@@ -2044,8 +2044,8 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
     shareCardCanvas = buildShareCard(p);
     var url = shareCardCanvas.toDataURL('image/png');
     $('shareImg').src = url;
-    $('shareSub').textContent = isMobileView() ? '长按图片可存到相册 · 也可以点保存' : '可直接保存为 PNG，适合发朋友圈';
-    $('shareHint').textContent = isMobileView() ? '手机端会用系统分享面板，可存到相册' : '保存时会弹出路径选择';
+    $('shareSub').textContent = isMobileView() ? '适合发朋友圈' : '可直接保存为 PNG，适合发朋友圈';
+    $('shareHint').textContent = isMobileView() ? '长按图片可存到相册' : '保存时会弹出路径选择';
     $('shareOvl').classList.add('is-on');
   }
 

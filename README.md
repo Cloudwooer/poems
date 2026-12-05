@@ -151,6 +151,14 @@ python3 build_prototype.py                   # 重新生成 HTML（改完 tpl.ht
 | B 静态托管 + 定时任务（推荐） | 推到 GitHub Pages / Vercel，用 GitHub Actions 定时跑 `zgshige_sync.py` + `build_prototype.py` 并发布（`.github/workflows/sync.yml` 已写好） | 首次配置一次；更新有延迟（按定时频率）；仍然不需要自建服务器 |
 | C 本机小服务 | 电脑跑 `python3 -m http.server`，手机同一 WiFi 访问 | 电脑得开着，出门就看不了 |
 
+## 更新时间的来源
+
+页面上的「更新时间」取 `poems/poems.json` 的 `scraped_at`：**每次定时任务或手动 Run workflow 跑完同步都会刷新**（即使这次没有新诗，也算一次成功同步）。
+
+时间固定按**北京时间（UTC+8）**生成——脚本用 `now_cst()` 而不是机器本地时间，否则 GitHub Actions 的 UTC 机器会把时间写错 8 小时。
+
+推代码触发的部署（push）不跑同步，所以不会改动这个时间，只重新发布页面。
+
 ## 同步模式
 
 **站点没有** `Last-Modified` / `ETag`，`Cache-Control: No-Cache`，所以做不到 HTTP 条件请求。

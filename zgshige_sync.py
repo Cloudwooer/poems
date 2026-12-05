@@ -31,6 +31,7 @@
 产物: <out>/poems.json, poems.jsonl, raw/*.html, sync_report.json
 """
 import argparse, hashlib, html, json, os, re, sys, time
+from datetime import datetime, timedelta, timezone
 from collections import Counter
 import urllib.parse, urllib.request, urllib.error
 
@@ -38,6 +39,14 @@ BASE = "https://www.zgshige.cn"
 LIST = BASE + "/zcms/poem/list"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
+
+CST = timezone(timedelta(hours=8))       # 中国标准时间，固定用这个，避免 CI 机器是 UTC
+
+
+def now_cst():
+    """当前北京时间，ISO 字符串（带 +08:00）"""
+    return datetime.now(CST).strftime("%Y-%m-%dT%H:%M:%S+08:00")
+
 
 CN_NUM = {"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9,"十":10,
           "十一":11,"十二":12,"十三":13,"十四":14,"十五":15,"十六":16,"十八":18,"二十":20}
@@ -601,7 +610,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     if not a.no_raw:
         os.makedirs(os.path.join(a.out, "raw"), exist_ok=True)
-    scraped_at = time.strftime("%Y-%m-%dT%H:%M:%S+08:00")
+    scraped_at = now_cst()
     jp = os.path.join(a.out, "poems.json")
 
     if a.reparse_local:
@@ -724,7 +733,7 @@ def main():
         "homepage": list_url(a.poet, 1, a.article_id, a.uid, a.catalog_id),
         "scraped_at": scraped_at, "count": len(poems),
         "sync_state": {"last_published": max([(p.get("published_at") or "")[:10] for p in poems]) if poems else None,
-                       "last_sync_at": scraped_at},
+                       "last_sync_at": scraped_at},        # 每次定时/手动同步都会刷新
         "failed": failed, "sync_report": report, "poems": poems,
     }
     with open(jp, "w", encoding="utf-8") as f:
