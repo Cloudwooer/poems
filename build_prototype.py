@@ -58,7 +58,9 @@ def main():
             "id": p["id"], "url": p["url"], "title": p["title"], "title_raw": p["title_raw"],
             "segs": p["title_segments"], "sub": p["subtitle"],
             "form": p["form"] or p["form_inferred"], "rhyme": (p["rhyme_system"] or "") + ("·" + p["rhyme_bu"] if p["rhyme_bu"] else ""),
-            "seq": p["sequence_count"], "genre": p["genre"],
+            "seq": p["sequence_count"],
+            # 「近体/古体」是按句长推断的旧体诗，归并到旧体诗，避免分类里漏掉
+            "genre": ("旧体诗" if (p["genre"] or "") in ("旧体诗", "近体/古体") else (p["genre"] or None)),
             "preface": p["preface"], "preface_label": p["preface_label"], "preface_pos": p["preface_position"],
             "notes": p["notes"], "body": p["body"], "stanzas": p["stanzas"],
             "lines": p["line_count"], "date": (p["published_at"] or "")[:16].replace("T", " "),
