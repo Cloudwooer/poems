@@ -201,13 +201,12 @@ body{background:#e9e9ec;font-family:-apple-system,BlinkMacSystemFont,"PingFang S
 .care.is-on{display:flex}
 .care__wrap{width:1520px;margin:0 auto;height:100%;box-sizing:border-box;padding:40px 0 30px;display:flex;flex-direction:column;gap:24px}
 .care__head{display:flex;flex:0 0 auto;align-items:flex-end;gap:16px}
-.care__title{font-family:"Songti SC","STSong","SimSun",serif;font-size:48px;font-weight:700;letter-spacing:5px;margin:0;line-height:1.1}
-.care__sub{font-size:17px;color:var(--c-sub);margin-bottom:9px}
-.care__search{display:flex;align-items:center;gap:9px;width:330px;height:54px;padding:0 14px;
+.care__title{font-family:"Songti SC","STSong","SimSun",serif;font-size:48px;font-weight:700;letter-spacing:5px;margin:0;line-height:1.1}.care__num{margin-left:16px;font-size:25px;letter-spacing:1px;color:#B3A794;font-weight:400}
+.care__search{display:flex;align-items:center;gap:8px;width:240px;height:50px;padding:0 12px;
   border:2px solid var(--c-line);background:#fff;border-radius:13px;margin-left:auto;transition:border-color .15s,box-shadow .15s}
 .care__search:focus-within{border-color:var(--c-accent);box-shadow:0 0 0 3px rgba(11,122,110,.13)}
 .care__sicon{font-size:19px;color:#9A8F7C;line-height:1}
-.care__search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:17px;color:#2B2B2B}
+.care__search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:16px;color:#2B2B2B}
 .care__search input::placeholder{color:#A99E8C}
 .care__sclear[hidden]{display:none}
 .care__sclear{flex:0 0 26px;width:26px;height:26px;border:0;border-radius:50%;background:#EFE7D8;color:#6B6259;
@@ -218,7 +217,7 @@ body{background:#e9e9ec;font-family:-apple-system,BlinkMacSystemFont,"PingFang S
 .care__switch{margin-left:12px;height:54px;padding:0 26px;border:2px solid var(--c-line);background:#fff;border-radius:13px;
   font-family:inherit;font-size:18px;color:#3A332B;cursor:pointer;transition:background .15s,border-color .15s}
 .care__switch:hover{background:#FFF9EF;border-color:#D6C6AC}
-.care__status{flex:0 0 auto;align-self:flex-end;text-align:right;font-size:15.5px;color:var(--c-sub);letter-spacing:.3px;margin:-10px 2px -6px 0}
+.care__status{flex:0 0 auto;align-self:flex-start;text-align:left;font-size:15.5px;color:#8A7F70;letter-spacing:.3px;margin:-8px 0 -6px}
 .care__cats{display:flex;gap:12px;flex:0 0 auto}
 .care__cat{flex:0 0 auto;min-width:168px;height:56px;padding:0 26px;border:2px solid var(--c-line);background:#fff;border-radius:14px;
   font-family:inherit;font-size:19px;color:#3A332B;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -332,9 +331,9 @@ body{background:#e9e9ec;font-family:-apple-system,BlinkMacSystemFont,"PingFang S
   .care{overflow-y:auto;-webkit-overflow-scrolling:touch}
   .care__wrap{width:100%;height:auto;min-height:100%;padding:calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));gap:14px}
   .care__head{flex-wrap:wrap;align-items:center;gap:8px 10px}
-  .care__title{order:1;flex:1 1 auto;font-size:26px;letter-spacing:1.5px;line-height:1.25;width:auto}
-  .care__sub{order:3;flex:0 0 100%;font-size:13.5px;margin:0;width:100%}
-  .care__search{order:2;margin-left:0;width:142px;height:44px;padding:0 10px;gap:6px;border-radius:11px}
+  .care__title{order:1;flex:1 1 auto;font-size:26px;letter-spacing:1.5px;line-height:1.25;width:auto;white-space:nowrap}
+  .care__num{margin-left:9px;font-size:16px;letter-spacing:0}
+  .care__search{order:2;margin-left:0;width:116px;height:42px;padding:0 10px;gap:5px;border-radius:11px}
   .care__search input{font-size:15px}
   .care__sicon{font-size:16px}
   .care__sclear{flex-basis:22px;width:22px;height:22px;font-size:12px}
@@ -615,14 +614,14 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
                   <div class="tbl-wrap">
                     <table class="tbl">
                       <colgroup>
-                        <col style="width:510px"><col style="width:104px"><col style="width:80px"><col style="width:66px">
+                        <col style="width:570px"><col style="width:104px"><col style="width:80px"><col style="width:66px">
                         <col style="width:126px"><col style="width:70px"><col style="width:84px"><col style="width:100px">
-                        <col style="width:84px"><col style="width:152px"><col style="width:68px"><col style="width:100px"><col style="width:42px">
+                        <col style="width:160px"><col style="width:70px"><col style="width:104px"><col style="width:42px">
                       </colgroup>
                       <thead>
                         <tr>
                           <th>标题</th><th>体裁</th><th>序</th><th>注释</th><th>韵部</th><th>小节</th><th>正文</th>
-                          <th>结构化</th><th>互动</th><th>发布时间</th><th>浏览</th><th>状态</th><th></th>
+                          <th>结构化</th><th>发布时间</th><th>浏览</th><th>状态</th><th></th>
                         </tr>
                       </thead>
                       <tbody id="tbody"></tbody>
@@ -752,8 +751,7 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
         <div class="care" id="careView">
           <div class="care__wrap">
             <div class="care__head">
-              <h1 class="care__title">北彬的诗</h1>
-              <div class="care__sub" id="careSub">中国诗歌网 · 共 0 首</div>
+              <h1 class="care__title">北彬的诗<span class="care__num" id="careNum"></span></h1>
               <div class="care__search">
                 <span class="care__sicon" aria-hidden="true">⌕</span>
                 <input id="careQ" type="text" placeholder="搜诗名或诗句" autocomplete="off" aria-label="搜索诗歌">
@@ -1024,17 +1022,19 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
         + '<td>'+((p.sections && p.sections.length) ? '<span class="tag tb">'+p.sections.length+' 节</span>' : '<span class="td__empty">—</span>')+'</td>'
         + '<td class="td__mono">'+p.lines+' 行</td>'
         + '<td>'+dots(p)+'</td>'
-        + '<td><span class="td__act">'
-          + SVG_HEART + '<span data-card-like="' + p.id + '">' + likeCount(p) + '</span>'
-          + SVG_CHAT + '<span data-card-cmt="' + p.id + '">' + cmtCount(p) + '</span>'
-        + '</span></td>'
+        + (SHOW_ACT
+            ? '<td><span class="td__act">'
+                + SVG_HEART + '<span data-card-like="' + p.id + '">' + likeCount(p) + '</span>'
+                + SVG_CHAT + '<span data-card-cmt="' + p.id + '">' + cmtCount(p) + '</span>'
+              + '</span></td>'
+            : '')
         + '<td class="td__mono">'+esc(p.date||'—')+'</td>'
         + '<td class="td__mono">'+p.views+'</td>'
         + '<td>'+tagOf(stt)+'</td>'
         + '<td class="td__empty">›</td>'
         + '</tr>';
     }).join('');
-    $('tbody').innerHTML = html || '<tr><td colspan="13" style="text-align:center;color:#B7C1CE;height:180px">没有符合条件的作品</td></tr>';
+    $('tbody').innerHTML = html || '<tr><td colspan="12" style="text-align:center;color:#B7C1CE;height:180px">没有符合条件的作品</td></tr>';
 
     $('pagerInfo').textContent = rows.length
       ? '第 '+(start+1)+'–'+Math.min(start+PAGE_SIZE, rows.length)+' 条，共 '+rows.length+' 条'
@@ -1138,7 +1138,9 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
     }
   }
 
-  /* ================= 点赞 / 评论（前端存储） ================= */
+  /* ================= 点赞 / 评论（前端存储） =================
+     先隐藏，等有后端再打开：SHOW_ACT = true 即可恢复 */
+  var SHOW_ACT = false;
   var ACT_KEY = 'binshi_act_v1';
   var actCache = null;
   var SVG_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
@@ -1344,7 +1346,7 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
       h += '<div class="pv-notes"><div class="pv-notes__h">' + esc(p.notes_label || '注释') + '</div>'
          + '<p>' + esc(p.notes).replace(/\n/g, '<br>') + '</p></div>';
     }
-    h += '<div style="margin-top:22px">' + actBlockHtml(p, true) + '</div>';
+    if(SHOW_ACT) h += '<div style="margin-top:22px">' + actBlockHtml(p, true) + '</div>';
     h += '<div class="pv-foot">'
        + '<span>栏目 <b>' + esc(p.column || '—') + '</b></span>'
        + '<span>发布 <b>' + esc(p.date || '—') + '</b></span>'
@@ -1581,10 +1583,12 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
       + '<span class="care__c-t">' + esc(p.title || '（无标题）') + '</span>'
       + '<span class="care__c-m">' + esc(careMeta(p)) + '</span>'
       + '<span class="care__c-p">' + esc(carePreview(p)) + '</span>'
-      + '<span class="care__card-meta">'
-        + SVG_HEART + '<span data-card-like="' + p.id + '">' + likeCount(p) + '</span>'
-        + SVG_CHAT + '<span data-card-cmt="' + p.id + '">' + cmtCount(p) + '</span>'
-      + '</span>'
+      + (SHOW_ACT
+          ? '<span class="care__card-meta">'
+              + SVG_HEART + '<span data-card-like="' + p.id + '">' + likeCount(p) + '</span>'
+              + SVG_CHAT + '<span data-card-cmt="' + p.id + '">' + cmtCount(p) + '</span>'
+            + '</span>'
+          : '')
       + '</button>';
   }
 
@@ -1620,13 +1624,15 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
     if($('catXd')) $('catXd').textContent = catCounts.xd;
 
     var catName = st.careCat === 'gu' ? '旧体诗' : (st.careCat === 'xd' ? '现代诗' : '');
-    $('careSub').textContent = searching
-      ? '搜索「' + st.careQ + '」· 找到 ' + pool.length + ' 首'
-      : (catName
-          ? catName + ' · 共 ' + pool.length + ' 首'
-          : '中国诗歌网 · 共 ' + POEMS.length + ' 首');
+    var numEl = $('careNum');
+    if(numEl){
+      numEl.textContent = searching
+        ? '· 找到 ' + pool.length + ' 首'
+        : (catName ? '· ' + catName + ' ' + pool.length + ' 首' : '· ' + POEMS.length + ' 首');
+    }
     var stEl = $('careStatus');
-    if(stEl) stEl.textContent = '每天自动更新 · 上次更新 ' + (STATS.synced || '—');
+    // 精简为「更新时间：26-12-03 20:52」（年份去掉前两位）
+    if(stEl) stEl.textContent = '更新时间：' + (STATS.synced ? STATS.synced.slice(2) : '—');
     var clearBtn = $('careClear');
     if(clearBtn) clearBtn.hidden = !searching;
 
@@ -1704,7 +1710,7 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
     if(p.notes){
       h += '<div class="care__notes">' + esc(p.notes_label || '注释') + '：' + esc(p.notes).replace(/\n/g,'<br>') + '</div>';
     }
-    h += '<div style="margin:34px 0 10px">' + actBlockHtml(p) + '</div>';
+    if(SHOW_ACT) h += '<div style="margin:34px 0 10px">' + actBlockHtml(p) + '</div>';
     $('carePaper').innerHTML = h;
     $('carePaper').scrollTop = 0;
     $('careRead').classList.add('is-on');
