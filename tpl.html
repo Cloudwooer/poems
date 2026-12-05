@@ -1,0 +1,2027 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>北彬诗歌集 · 北彬的诗</title>
+<meta name="description" content="北彬（中国诗歌网诗人）的诗歌全集，共 172 首：旧体诗与现代诗，含序、注释，可逐首阅读并生成分享图片。">
+<meta name="theme-color" content="#FBF7F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="北彬诗歌集">
+<meta property="og:type" content="website">
+<meta property="og:title" content="北彬诗歌集">
+<meta property="og:description" content="北彬的 172 首诗，随时翻阅。">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+html,body{margin:0;padding:0;height:100%}
+body{background:#e9e9ec;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+
+#proto-pc{position:relative;overflow:hidden;background:#e9e9ec}
+.pp-canvas-wrap{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center}
+.pp-canvas{background:#fff;box-shadow:0 10px 40px rgba(20,30,50,.16);border-radius:12px;overflow:hidden;position:relative}
+.pp-inner{
+  width:1920px;height:1080px;transform-origin:0 0;position:relative;background:#F4F6FA;
+  --accent:#0F9D8F; --soft:#E1F5F1; --accent-ink:#0B7A6E;
+  --line:#E7ECF3; --line2:#EEF2F7;
+  --tx:#1F2937; --tx2:#3F4B5C; --tx3:#7B8798; --tx4:#94A3B8; --th:#6B7789;
+}
+
+/* ------- tokens ------- */
+.shell{
+  --bg:#F4F6FA;
+  display:flex;flex-direction:column;height:100%;background:var(--bg);color:var(--tx);
+  font-size:13px;line-height:1.45
+}
+
+/* ------- topbar ------- */
+.topbar{height:60px;flex:0 0 60px;background:#fff;border-bottom:1px solid #E3E8F0;display:flex;align-items:center;padding:0 22px;gap:26px}
+.brand{display:flex;align-items:center;gap:10px;min-width:232px}
+.brand__logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#0F9D8F,#0B7A6E);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.brand__txt{display:flex;flex-direction:column;line-height:1.25}
+.brand__name{font-size:14.5px;font-weight:700;letter-spacing:.2px}
+.brand__sub{font-size:11px;color:var(--tx4)}
+.sysnav{display:flex;gap:8px;flex:1}
+.sysnav__item{border:0;background:transparent;font-family:inherit;font-size:13.5px;color:var(--tx2);padding:8px 15px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .15s,color .15s}
+.sysnav__item:hover{background:#F4F6FA}
+.sysnav__item.is-on{background:var(--accent);color:#fff;font-weight:600}
+.sysnav__en{font-size:11px;opacity:.72}
+.topbar__right{display:flex;align-items:center;gap:14px}
+.srcchip{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#0B7A57;background:#E6F6EF;border-radius:999px;padding:5px 12px;font-weight:600}
+.srcchip .dot{width:7px;height:7px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.16)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--accent-ink);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+
+/* ------- side ------- */
+.body{flex:1;display:flex;min-height:0}
+.side{width:218px;flex:0 0 218px;background:#fff;border-right:1px solid #E3E8F0;display:flex;flex-direction:column;padding:16px 12px}
+.side__head{display:flex;flex-direction:column;padding:2px 10px 14px;line-height:1.3}
+.side__cat{font-size:11px;color:var(--tx4);letter-spacing:.6px}
+.side__sys{font-size:13px;font-weight:700;color:var(--tx)}
+.side__nav{display:flex;flex-direction:column;gap:3px}
+.side__item{display:flex;align-items:center;justify-content:flex-start;width:100%;border:0;background:transparent;font-family:inherit;font-size:13px;color:var(--tx2);padding:9px 11px;border-radius:8px;cursor:pointer;text-align:left;position:relative;transition:background .15s,color .15s}
+.side__item:before{content:"";width:6px;height:6px;border-radius:50%;background:#B9C4D4;margin-right:9px;flex:0 0 6px;transition:background .15s}
+.side__item:hover{background:#F6F8FB}
+.side__item.is-on{background:var(--soft);color:var(--accent-ink);font-weight:700}
+.side__item.is-on:before{background:var(--accent)}
+.side__num{margin-left:auto;font-size:11.5px;color:var(--tx4);font-variant-numeric:tabular-nums}
+.side__item.is-on .side__num{color:var(--accent-ink)}
+.side__foot{margin-top:auto;border-top:1px dashed var(--line);padding:12px 10px 2px;font-size:11.5px;color:var(--tx4);line-height:1.7}
+.side__foot span.k{color:var(--tx2);font-weight:600}
+.side__foot span.v{font-variant-numeric:tabular-nums}
+
+/* ------- main / screens ------- */
+.main{flex:1;min-width:0;position:relative}
+.screen{position:absolute;left:22px;right:22px;top:18px;bottom:18px;display:flex;flex-direction:column;gap:13px;opacity:0;visibility:hidden;transition:opacity .25s ease}
+.screen.is-on{opacity:1;visibility:visible}
+
+.pagehead{display:flex;align-items:flex-start;gap:16px;flex:0 0 auto}
+.pagehead__main{flex:1;min-width:0}
+.pagehead__t{font-size:20px;font-weight:700;letter-spacing:-.2px;margin:0}
+.pagehead__d{font-size:12.5px;color:var(--tx3);margin-top:4px}
+.pagehead__acts{display:flex;gap:9px;align-items:center;padding-top:2px}
+.btn{border:1px solid var(--line);background:#fff;font-family:inherit;font-size:13px;color:var(--tx2);padding:8px 15px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:background .15s,border-color .15s,box-shadow .15s}
+.btn:hover{background:#F7F9FC;border-color:#D8E0EC}
+.btn:active{box-shadow:inset 0 1px 2px rgba(16,24,40,.08)}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;box-shadow:0 1px 2px rgba(15,157,143,.28)}
+.btn--primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.btn--ghost{background:transparent}
+.btn__icon{font-size:14px;line-height:1}
+
+/* ------- kpi ------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;flex:0 0 auto}
+.kpi{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 16px;overflow:hidden}
+.kpi__blob{position:absolute;right:-18px;top:-18px;width:56px;height:56px;border-radius:50%;background:var(--soft);opacity:.75}
+.kpi__label{font-size:12.5px;color:var(--tx3);position:relative}
+.kpi__val{font-size:24px;font-weight:700;letter-spacing:-.4px;margin-top:3px;position:relative;font-variant-numeric:tabular-nums}
+.kpi__val em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--tx4);margin-left:4px}
+.kpi__foot{font-size:11.5px;color:var(--tx4);margin-top:2px;position:relative}
+.kpi__foot .up{color:#0F9D6E;font-weight:600}
+
+/* ------- filter ------- */
+.filterbar{height:52px;flex:0 0 52px;background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;padding:0 14px;gap:8px}
+.chips{display:flex;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;font-family:inherit;font-size:12.5px;color:var(--tx2);padding:6px 13px;border-radius:999px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.chip:hover{border-color:#CFE7E3;background:#F6FBF9}
+.chip.is-on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.chip__n{font-variant-numeric:tabular-nums;opacity:.75;margin-left:3px;font-size:11.5px}
+.filterbar__sp{flex:1}
+.search{display:flex;align-items:center;gap:7px;width:230px;border:1px solid var(--line);border-radius:8px;padding:0 10px;height:32px;background:#fff}
+.search input{border:0;outline:0;font-family:inherit;font-size:12.5px;width:100%;color:var(--tx);background:transparent}
+.search input::placeholder{color:var(--tx4)}
+.search__icon{color:var(--tx4);font-size:13px}
+
+/* ------- table card ------- */
+.card{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl-wrap{flex:1;min-height:0;overflow:auto}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th{position:sticky;top:0;z-index:2;height:40px;background:#F8FAFC;font-size:12px;font-weight:600;color:var(--th);text-align:left;padding:0 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{height:50px;padding:0 14px;font-size:13px;border-bottom:1px solid #F1F4F9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx2)}
+.tbl tbody tr{cursor:pointer;transition:background .12s}
+.tbl tbody tr:hover{background:#FAFBFD}
+.tbl tbody tr.is-sel{background:#F3FAF8}
+.row--new td{background:#F4FBF8}
+.row--new:hover td{background:#EDF8F3}
+.td__title{font-weight:600;color:var(--tx);display:flex;align-items:center;gap:8px}
+.td__title span.txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td__sub{font-size:11.5px;color:var(--tx4);margin-left:4px;font-weight:400}
+.td__mono{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--tx3)}
+.td__empty{color:#C3CCDA}
+
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;line-height:18px;font-weight:600}
+.tag.tg{background:#E6F6EF;color:#0B7A57}
+.tag.tb{background:#E8F0FE;color:#1D4ED8}
+.tag.ta{background:#FFF3DC;color:#A16207}
+.tag.tr{background:#FDECEC;color:#B42318}
+.tag.tn{background:#F1F4F8;color:#64748B}
+.tag.tp{background:#EFEBFB;color:#5145B8}
+
+.dots{display:inline-flex;gap:3px;align-items:center}
+.dots em{width:7px;height:7px;border-radius:2px;background:#E2E8F0;display:block}
+.dots em.on{background:var(--accent)}
+
+/* ------- sumrow / pager ------- */
+.sumrow{height:40px;flex:0 0 40px;border-top:1px solid var(--line);background:#FCFDFE;display:flex;align-items:center;gap:22px;padding:0 16px;font-size:12px;color:var(--tx3)}
+.sumrow b{font-weight:700;color:var(--tx);font-variant-numeric:tabular-nums;margin-left:5px}
+.pager{height:48px;flex:0 0 48px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:12.5px;color:var(--tx3)}
+.pager__pages{display:flex;gap:5px;align-items:center}
+.pg{min-width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:7px;font-family:inherit;font-size:12.5px;color:var(--tx2);cursor:pointer;padding:0 8px;font-variant-numeric:tabular-nums}
+.pg:hover{background:#F7F9FC}
+.pg.is-on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.pg[disabled]{opacity:.45;cursor:default}
+
+/* ------- schema page ------- */
+.scards{display:grid;grid-template-columns:1.35fr 1fr;gap:13px;flex:1;min-height:0}
+.scol{display:flex;flex-direction:column;gap:13px;min-height:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.panel__h{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line2)}
+.panel__t{font-size:14px;font-weight:700}
+.panel__d{font-size:11.5px;color:var(--tx4)}
+.panel__b{flex:1;min-height:0;overflow:auto;padding:0}
+.dict{width:100%;border-collapse:collapse;table-layout:fixed}
+.dict th{height:34px;background:#F8FAFC;font-size:11.5px;color:var(--th);font-weight:600;text-align:left;padding:0 14px;border-bottom:1px solid var(--line);position:sticky;top:0}
+.dict td{padding:8px 14px;font-size:12.5px;border-bottom:1px solid #F3F6FA;color:var(--tx2);vertical-align:top}
+.dict code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#0B7A6E;background:#F1FAF8;padding:1px 6px;border-radius:5px}
+.dict .src{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--tx3)}
+.pipe{padding:16px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch}
+.pstep{position:relative;background:#F8FAFC;border:1px solid var(--line2);border-radius:9px;padding:11px 10px}
+.pstep__n{width:20px;height:20px;border-radius:6px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:7px}
+.pstep__t{font-size:12.5px;font-weight:700;color:var(--tx)}
+.pstep__d{font-size:11px;color:var(--tx4);margin-top:3px;line-height:1.5}
+.pstep:after{content:"›";position:absolute;right:-8px;top:50%;transform:translateY(-50%);color:#C7D2E5;font-size:15px;font-weight:700}
+.pstep:last-child:after{display:none}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.case{border:1px dashed #D9E3EF;border-radius:9px;padding:10px 12px;background:#FCFDFE}
+.case__t{font-size:12.5px;font-weight:700;color:var(--tx);display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.case__d{font-size:11.5px;color:var(--tx3);line-height:1.65}
+.case__d code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;background:#F4F7FB;padding:1px 5px;border-radius:4px;color:var(--tx2)}
+
+.cover{border-top:1px solid var(--line2);padding:14px 16px 4px}
+.cover__t{font-size:12px;font-weight:700;color:var(--tx);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.cover__t span{font-size:11px;font-weight:400;color:var(--tx4)}
+.cover__row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cov__l{font-size:11.5px;color:var(--tx3);display:flex;justify-content:space-between;margin-bottom:5px}
+.cov__l em{font-style:normal;color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
+.cov__bar{height:5px;border-radius:999px;background:#EDF1F6;overflow:hidden}
+.cov__in{height:100%;background:var(--accent);border-radius:999px}
+.sample{border-top:1px solid var(--line2);padding:13px 16px 16px;flex:1;min-height:0;display:flex;flex-direction:column}
+.sample pre{flex:1;max-height:none}
+.sample__t{font-size:12px;font-weight:700;color:var(--tx);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.sample__t span{font-size:11px;font-weight:400;color:var(--tx4)}
+.sample pre{margin:0;background:#0F1724;color:#A9B8CC;border-radius:8px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.7;overflow:auto;white-space:pre-wrap;word-break:break-all}
+
+/* ================= 关怀版（C 端 · 大字 · 少选项） ================= */
+.care{
+  position:absolute;top:0;right:0;bottom:0;left:0;display:none;flex-direction:column;
+  background:#FBF7F0;color:#1C1C1C;
+  --c-ink:#1C1C1C;--c-sub:#6B6259;--c-line:#E4D9C8;--c-accent:#0B7A6E;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.care.is-on{display:flex}
+.care__wrap{width:1520px;margin:0 auto;height:100%;box-sizing:border-box;padding:40px 0 30px;display:flex;flex-direction:column;gap:24px}
+.care__head{display:flex;align-items:flex-end;gap:16px}
+.care__title{font-family:"Songti SC","STSong","SimSun",serif;font-size:48px;font-weight:700;letter-spacing:5px;margin:0;line-height:1.1}
+.care__sub{font-size:17px;color:var(--c-sub);margin-bottom:9px}
+.care__search{display:flex;align-items:center;gap:9px;width:330px;height:54px;padding:0 14px;
+  border:2px solid var(--c-line);background:#fff;border-radius:13px;margin-left:auto;transition:border-color .15s,box-shadow .15s}
+.care__search:focus-within{border-color:var(--c-accent);box-shadow:0 0 0 3px rgba(11,122,110,.13)}
+.care__sicon{font-size:19px;color:#9A8F7C;line-height:1}
+.care__search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:17px;color:#2B2B2B}
+.care__search input::placeholder{color:#A99E8C}
+.care__sclear[hidden]{display:none}
+.care__sclear{flex:0 0 26px;width:26px;height:26px;border:0;border-radius:50%;background:#EFE7D8;color:#6B6259;
+  font-family:inherit;font-size:14px;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center}
+.care__sclear:hover{background:#E4D8C3}
+.care__hint{padding:0 2px;font-size:16.5px;color:#8A7F70}
+.care__empty{grid-column:1 / -1;text-align:center;padding:60px 20px;color:#8A7F70;font-size:19px;line-height:1.9}
+.care__switch{margin-left:12px;height:54px;padding:0 26px;border:2px solid var(--c-line);background:#fff;border-radius:13px;
+  font-family:inherit;font-size:18px;color:#3A332B;cursor:pointer;transition:background .15s,border-color .15s}
+.care__switch:hover{background:#FFF9EF;border-color:#D6C6AC}
+.care__update{display:flex;align-items:center;gap:24px;background:#fff;border:2px solid var(--c-line);border-radius:18px;padding:20px 28px}
+.care__ut{flex:1;min-width:0}
+.care__ut-t{font-size:23px;font-weight:700;letter-spacing:.5px}
+.care__ut-d{font-size:16.5px;color:var(--c-sub);margin-top:6px}
+.care__btn{height:64px;min-width:210px;border:0;border-radius:14px;background:var(--c-accent);color:#fff;
+  font-family:inherit;font-size:21px;font-weight:600;cursor:pointer;letter-spacing:2px;box-shadow:0 6px 16px rgba(11,122,110,.22)}
+.care__btn:hover{background:#0A6A60}
+.care__btn:active{transform:translateY(1px)}
+.care__list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:1fr 1fr;
+  grid-auto-rows:min-content;gap:18px;align-content:start;padding-right:8px;scrollbar-width:thin}
+.care__list::-webkit-scrollbar{width:10px}
+.care__list::-webkit-scrollbar-thumb{background:#DFD3BE;border-radius:999px}
+.care__more{grid-column:1 / -1;text-align:center;font-size:17px;color:#9A8F7C;padding:12px 0 6px}
+.care__card{text-align:left;background:#FFFDF9;border:2px solid #E9DEC9;border-radius:16px;padding:22px 28px;min-height:186px;
+  font-family:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden;
+  transition:border-color .15s,box-shadow .15s}
+.care__card:hover{border-color:var(--c-accent);box-shadow:0 8px 20px rgba(11,122,110,.12)}
+.care__c-t{font-family:"Songti SC","STSong","SimSun",serif;font-size:29px;font-weight:700;letter-spacing:2.5px;color:#1B2430;line-height:1.35}
+.care__c-m{font-size:16.5px;color:#8A7F70}
+.care__c-p{font-size:17.5px;color:#5C5348;line-height:1.75;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.care__read{position:absolute;top:0;right:0;bottom:0;left:0;background:#FBF7F0;display:none;flex-direction:column;z-index:5}
+.care__read.is-on{display:flex}
+.care__rbar{padding:24px 180px 0;display:flex;gap:14px}
+.care__rbar .care__back[data-care-share]{margin-left:auto;border-color:var(--c-accent);color:#0A6A60;font-weight:600}
+.care__back{height:56px;padding:0 26px;border:2px solid var(--c-line);background:#fff;border-radius:13px;
+  font-family:inherit;font-size:18px;color:#3A332B;cursor:pointer}
+.care__back:hover{background:#FFF9EF}
+.care__paper{flex:1;min-height:0;overflow:auto;padding:14px 180px 40px}
+.care__pt{font-family:"Songti SC","STSong",serif;font-size:46px;font-weight:700;letter-spacing:5px;text-align:center;margin:0 0 10px;line-height:1.3;color:#1B2430}
+.care__pm{font-size:17px;color:#8A7F70;text-align:center;margin-bottom:26px}
+.care__pline{font-family:"Songti SC","STSong",serif;font-size:27px;line-height:2;letter-spacing:2px;text-align:center;color:#22282F}
+.care__pline.is-long{text-align:left;font-size:23px;line-height:1.95;letter-spacing:.5px;max-width:1180px;margin:0 auto}
+.care__pre{max-width:1180px;margin:0 auto 26px;background:#FFF6E6;border-left:4px solid #E8D3AE;border-radius:0 10px 10px 0;
+  padding:16px 22px;font-size:19px;line-height:1.95;color:#5B5348}
+.care__notes{max-width:1180px;margin:30px auto 0;border-top:1px dashed var(--c-line);padding-top:16px;font-size:17px;color:#6E6659;line-height:1.95}
+.care__upd{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(28,28,28,.5);display:none;align-items:center;justify-content:center;z-index:6}
+.care__upd.is-on{display:flex}
+.care__updbox{width:780px;background:#fff;border-radius:22px;padding:42px 46px;text-align:center}
+.care__updt{font-size:32px;font-weight:700;letter-spacing:1px}
+.care__updd{font-size:19px;color:var(--c-sub);margin-top:10px}
+.care__updbar{height:12px;border-radius:999px;background:#EFE7D8;overflow:hidden;margin:26px 0 16px}
+.care__updbar i{display:block;height:100%;width:0;background:var(--c-accent);border-radius:999px;transition:width .3s ease}
+.care__updlog{font-size:17.5px;color:var(--c-sub);min-height:30px}
+
+
+/* ================= 移动端（≤820px）：关怀版流式布局 ================= */
+@media (max-width:820px){
+  body{background:#FBF7F0}
+  .pp-canvas-wrap{padding:0}
+  .pp-canvas{border-radius:0;box-shadow:none;background:#FBF7F0}
+  .pp-inner{border-radius:0}
+  .shell{display:none !important;}
+  /* 保持 absolute + inset:0：高度锁在视口内，overflow 才会真滚动；
+     之前写成 relative 会把高度撑成内容高度，超出部分直接裁掉 */
+  .care{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .care__wrap{width:100%;height:auto;min-height:100%;padding:calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));gap:14px}
+  .care__head{flex-wrap:wrap;align-items:center;gap:8px 10px}
+  .care__title{order:1;flex:1 1 auto;font-size:26px;letter-spacing:1.5px;line-height:1.25;width:auto}
+  .care__sub{order:3;flex:0 0 100%;font-size:13.5px;margin:0;width:100%}
+  .care__search{order:2;margin-left:0;width:142px;height:44px;padding:0 10px;gap:6px;border-radius:11px}
+  .care__search input{font-size:15px}
+  .care__sicon{font-size:16px}
+  .care__sclear{flex-basis:22px;width:22px;height:22px;font-size:12px}
+  .care__hint{font-size:14px}
+  .care__empty{font-size:16px;padding:44px 16px}
+  .care__switch{display:none}
+  .care__update{flex-direction:column;align-items:stretch;gap:12px;padding:16px 16px 18px;border-radius:14px}
+  .care__ut-t{font-size:18px;line-height:1.4}
+  .care__ut-d{font-size:14px;margin-top:4px}
+  .care__btn{width:100%;height:56px;font-size:19px;min-width:0}
+  .care__list{grid-template-columns:1fr;gap:12px;padding-right:0;overflow:visible;flex:0 0 auto}
+  .care__card{min-height:0;padding:16px 18px;border-radius:13px;gap:6px}
+  .care__c-t{font-size:21px;letter-spacing:1.5px}
+  .care__c-m{font-size:13.5px}
+  .care__c-p{font-size:15px;line-height:1.7}
+  .care__more{font-size:14px;padding:10px 0 4px}
+  .care__read{position:fixed;top:0;right:0;bottom:0;left:0}
+  .care__upd{position:fixed;top:0;right:0;bottom:0;left:0}
+  .care__rbar{padding:calc(12px + env(safe-area-inset-top)) 16px 0;gap:10px}
+  .care__rbar .care__back[data-care-share]{margin-left:auto}
+  .care__back{height:46px;font-size:16px;padding:0 18px}
+  .care__paper{padding:8px 18px calc(40px + env(safe-area-inset-bottom))}
+  .care__pt{font-size:27px;letter-spacing:3px;margin-bottom:8px}
+  .care__pm{font-size:13.5px;margin-bottom:20px}
+  .care__pline{font-size:20px;line-height:2;letter-spacing:1px}
+  .care__pline.is-long{font-size:17.5px;line-height:1.9}
+  .care__pre{font-size:15px;padding:12px 14px;margin-bottom:20px}
+  .care__notes{font-size:14px;line-height:1.9;margin-top:22px}
+  .care__updbox{width:calc(100% - 32px);padding:28px 22px;border-radius:18px}
+  .care__updt{font-size:24px}
+  .care__updd{font-size:15px;margin-top:8px}
+  .care__updlog{font-size:15px}
+  .care__upd .care__btn{margin-top:20px !important}
+  .toast{left:16px;right:16px;transform:translateY(12px);max-width:none;font-size:13px}
+  .toast.is-on{transform:translateY(0)}
+}
+
+/* ------- overlays ------- */
+.ovl{position:absolute;top:0;right:0;bottom:0;left:0;z-index:40;background:rgba(23,32,48,.42);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s}
+.ovl.is-on{opacity:1;visibility:visible}
+.modal{width:560px;background:#fff;border-radius:14px;box-shadow:0 24px 64px rgba(16,24,40,.26);display:flex;flex-direction:column;overflow:hidden;transform:translateY(6px);transition:transform .22s ease}
+.ovl.is-on .modal{transform:translateY(0)}
+.modal__h{flex:0 0 auto;padding:16px 18px 14px 20px;border-bottom:1px solid var(--line2);display:flex;align-items:flex-start;gap:12px}
+.modal__hd{flex:1;min-width:0}
+.modal__t{font-size:16px;font-weight:700;line-height:22px;margin:0}
+.modal__d{font-size:12px;color:var(--tx3);line-height:17px;margin:4px 0 0;font-weight:400}
+.xbtn{border:0;background:transparent;font-size:16px;color:var(--tx4);cursor:pointer;line-height:1;padding:4px;border-radius:6px}
+.xbtn:hover{background:#F4F6FA;color:var(--tx2)}
+.modal__b{padding:16px 20px}
+.protohint{font-size:11px;color:var(--tx4);background:#FBFCFE;border:1px dashed var(--line);border-radius:7px;padding:7px 10px;margin-bottom:10px;line-height:1.65}
+.protohint b{color:var(--accent-ink);font-weight:600}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.mode{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;text-align:left;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:all .15s}
+.mode:hover{border-color:#CFE7E3;background:#F7FCFB}
+.mode.is-on{border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 1px var(--accent) inset}
+.mode__t{font-size:12.5px;font-weight:700;color:var(--tx)}
+.mode.is-on .mode__t{color:var(--accent-ink)}
+.mode__d{font-size:11px;color:var(--tx4);line-height:1.5}
+.srcbox{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#FBFCFE;display:flex;gap:16px;font-size:12px;color:var(--tx3);margin-bottom:14px}
+.srcbox b{color:var(--tx);font-weight:600}
+.steps{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.step{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--tx3)}
+.step__dot{width:18px;height:18px;flex:0 0 18px;border-radius:50%;border:2px solid #C7D2E5;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;transition:all .2s}
+.step.is-run .step__dot{border-color:var(--accent);background:var(--accent);animation:pulse 1.1s infinite}
+.step.is-done .step__dot{border-color:var(--accent);background:var(--accent)}
+.step__t{flex:1}
+.step.is-run .step__t{color:var(--tx);font-weight:600}
+.step.is-done .step__t{color:var(--tx2)}
+.step__n{font-size:11.5px;color:var(--tx4);font-variant-numeric:tabular-nums}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(15,157,143,.45)}50%{box-shadow:0 0 0 5px rgba(15,157,143,0)}}
+.bar{height:6px;border-radius:999px;background:#EDF1F6;overflow:hidden;margin-bottom:12px}
+.bar__in{height:100%;width:0;background:linear-gradient(90deg,#0F9D8F,#34B3A4);border-radius:999px;transition:width .35s ease}
+.log{height:132px;overflow:auto;background:#0F1724;border-radius:9px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.75;color:#9FB0C6}
+.log div{white-space:pre-wrap;word-break:break-all}
+.log .ok{color:#5AD7A8}
+.log .dim{color:#5C6B80}
+.log .hi{color:#E8C87A}
+.modal__f{flex:0 0 auto;padding:12px 20px 16px;display:flex;justify-content:flex-end;gap:9px;border-top:1px solid var(--line2);background:#FCFDFE}
+
+/* drawer */
+.ovl--drawer{align-items:stretch;justify-content:flex-end;background:rgba(23,32,48,.38)}
+.drawer{width:780px;background:#fff;display:flex;flex-direction:column;box-shadow:-18px 0 48px rgba(16,24,40,.20);transform:translateX(24px);transition:transform .26s ease}
+.ovl.is-on .drawer{transform:translateX(0)}
+.drawer__h{flex:0 0 auto;padding:18px 20px 14px;border-bottom:1px solid var(--line2);display:flex;align-items:flex-start;gap:12px}
+.drawer__t{font-size:17px;font-weight:700;flex:1;line-height:1.4}
+.drawer__meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tabs{display:flex;gap:18px;padding:0 20px;border-bottom:1px solid var(--line2);flex:0 0 auto}
+.tab{border:0;background:transparent;font-family:inherit;font-size:13px;color:var(--th);padding:11px 0;cursor:pointer;position:relative}
+.tab.is-on{color:var(--accent);font-weight:700}
+.tab.is-on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+.drawer__b{flex:1;min-height:0;overflow:auto;padding:16px 20px 20px}
+/* —— 详情：诗集式阅读视图 —— */
+.pv{font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;padding:10px 10px 0;position:relative}
+.pv-seal{position:absolute;right:6px;top:0;width:34px;height:34px;border:1.5px solid #C8B79B;border-radius:5px;color:#B49C79;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;opacity:.85;background:#FFFDF9;font-family:"Songti SC","STSong",serif}
+.pv-head{text-align:center;padding:0 0 16px;border-bottom:1px solid #EFE8DC;margin-bottom:20px}
+.pv-title{font-size:29px;font-weight:700;letter-spacing:3px;margin:0;color:#1B2430;line-height:1.35}
+.pv-sub{font-size:12.5px;color:#9B8F7C;margin-top:9px;letter-spacing:1.4px}
+.pv-pre{background:#FAF7F1;border-left:2px solid #D9CDB8;border-radius:0 6px 6px 0;padding:11px 15px;margin:0 2px 22px;font-size:13px;color:#5B5346;line-height:2;letter-spacing:.4px}
+.pv-pre__l{display:block;font-family:-apple-system,"PingFang SC",sans-serif;font-size:10.5px;color:#A99A82;margin-bottom:4px}
+.pv-sec{margin-bottom:22px}
+.pv-sec:last-child{margin-bottom:0}
+.pv-sec__h{text-align:center;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:9px}
+.pv-sec__n{font-family:-apple-system,"PingFang SC",sans-serif;font-size:10.5px;color:#8A7C64;border:1px solid #DED2BC;border-radius:999px;padding:1px 7px;letter-spacing:.5px;background:#FFFDF9}
+.pv-sec__t{font-size:15px;font-weight:700;color:#3A4453;letter-spacing:2px}
+.pv-sec__r{font-family:-apple-system,"PingFang SC",sans-serif;font-size:10.5px;color:#A99A82;letter-spacing:.5px}
+.pv-sec__pre{background:#FAF7F1;border-left:2px solid #E4DACA;padding:8px 12px;margin:0 auto 10px;max-width:560px;font-size:12px;color:#6B6357;line-height:1.85}
+.pv-lines{text-align:center;max-width:620px;margin:0 auto}
+.pv-line{font-size:16.5px;line-height:2.2;letter-spacing:1.6px;color:#232A32;word-break:break-word}
+.pv-block.is-long .pv-line{text-align:left;font-size:15.5px;line-height:1.95;letter-spacing:.5px}
+.pv-stanza{margin-bottom:14px}
+.pv-stanza:last-child{margin-bottom:0}
+.pv-div{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px 0;color:#D3C7B2;font-size:11px;letter-spacing:2px}
+.pv-div:before,.pv-div:after{content:"";height:1px;width:56px;background:#EDE5D7}
+.pv-notes{margin:24px 2px 0;padding-top:14px;border-top:1px dashed #E8DFD0}
+.pv-notes__h{font-family:-apple-system,"PingFang SC",sans-serif;font-size:11px;color:#9B8F7C;letter-spacing:1px;margin-bottom:6px}
+.pv-notes p{margin:0;font-size:12.5px;color:#6E6659;line-height:1.95;letter-spacing:.3px}
+.pv-foot{margin-top:20px;padding-top:13px;border-top:1px solid #EFE8DC;display:flex;flex-wrap:wrap;gap:6px 16px;font-family:-apple-system,"PingFang SC",sans-serif;font-size:11.5px;color:var(--tx4)}
+.pv-foot b{font-weight:600;color:var(--tx3);word-break:break-all}
+.field{border:1px solid var(--line);border-radius:9px;margin-bottom:11px;overflow:hidden}
+.field__h{display:flex;align-items:center;gap:8px;background:#FAFCFE;padding:8px 12px;border-bottom:1px solid var(--line2)}
+.field__k{font-size:12px;font-weight:700;color:var(--tx)}
+.field__ty{font-size:10.5px;color:var(--tx4);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.field__badge{margin-left:auto;font-size:10.5px;color:var(--accent-ink);background:var(--soft);padding:2px 8px;border-radius:999px;font-weight:600}
+.field__badge--warn{color:#A16207;background:#FFF3DC}
+.field__v{padding:11px 14px;font-size:13px;color:var(--tx2);line-height:1.85}
+.field__v.empty{color:#B7C1CE;font-size:12px}
+.poemline{display:block}
+.poemstanza{margin-bottom:9px}
+.poemstanza:last-child{margin-bottom:0}
+.prefaces{font-size:12.5px;color:var(--tx2);background:#FCFDFE;border-left:3px solid var(--soft);padding:2px 0 2px 11px;line-height:1.8}
+.sec{border:1px solid var(--line2);border-radius:8px;padding:10px 12px;margin-bottom:9px;background:#FCFDFE}
+.sec:last-child{margin-bottom:0}
+.sec__h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sec__i{width:18px;height:18px;flex:0 0 18px;border-radius:5px;background:var(--soft);color:var(--accent-ink);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sec__t{font-size:12.5px;font-weight:700;color:var(--tx)}
+.sec__l{font-size:11.5px;color:var(--tx4)}
+.sec__b{font-size:13px;line-height:1.85;color:var(--tx2)}
+.sec__sub{font-size:11.5px;color:var(--tx3);background:#fff;border-left:2px solid var(--soft);padding:3px 0 3px 9px;margin-bottom:6px;line-height:1.7}
+.nodeblk{margin-bottom:12px}
+.nodeblk__h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.nodeblk__l{font-size:12px;color:var(--tx2);font-weight:600}
+.nodeblk__n{font-size:11px;color:var(--tx4);margin-left:auto}
+pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.8;white-space:pre-wrap;word-break:break-all;max-height:none}
+.drawer__f{flex:0 0 auto;padding:12px 20px;border-top:1px solid var(--line2);display:flex;gap:9px;justify-content:flex-end;background:#FCFDFE}
+
+/* 分享图片弹窗 */
+.sharebox{width:600px;max-width:92vw;background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 24px 64px rgba(16,24,40,.3);transform:translateY(6px);transition:transform .22s ease}
+.ovl.is-on .sharebox{transform:translateY(0)}
+.sharebox__h{padding:16px 18px 14px 20px;border-bottom:1px solid var(--line2);display:flex;align-items:flex-start;gap:12px;flex:0 0 auto}
+.sharebox__t{font-size:16px;font-weight:700;flex:1;line-height:1.35}
+.sharebox__d{font-size:12px;color:var(--tx3);margin-top:5px;font-weight:400}
+.sharebox__b{flex:1;min-height:0;overflow:auto;padding:16px;background:#F4F1EA;display:flex;justify-content:center}
+.sharebox__b img{display:block;width:auto;max-width:100%;max-height:56vh;border-radius:10px;box-shadow:0 8px 28px rgba(60,50,30,.18);background:#FBF7F0}
+.sharebox__f{padding:12px 18px;border-top:1px solid var(--line2);display:flex;align-items:center;gap:10px;background:#FCFDFE;flex:0 0 auto}
+.sharebox__hint{font-size:12px;color:var(--tx3);flex:1;min-width:0}
+
+/* toast */
+.toast{position:absolute;left:50%;bottom:38px;transform:translate(-50%,14px);background:rgba(23,32,48,.94);color:#fff;font-size:12.5px;padding:10px 18px;border-radius:8px;opacity:0;visibility:hidden;transition:all .22s ease;z-index:99;max-width:720px;text-align:center}
+.toast.is-on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="proto-pc">
+  <div class="pp-canvas-wrap">
+    <div class="pp-canvas">
+      <div class="pp-inner">
+        <div class="shell">
+          <header class="topbar">
+            <div class="brand">
+              <span class="brand__logo">诗</span>
+              <span class="brand__txt">
+                <span class="brand__name">北彬诗歌集</span>
+                <span class="brand__sub">POEM VAULT · 中国诗歌网归档</span>
+              </span>
+            </div>
+            <nav class="sysnav">
+              <button class="sysnav__item is-on" data-nav="lib">诗歌库<span class="sysnav__en">Library</span></button>
+              <button class="sysnav__item" data-nav="schema">字段规则<span class="sysnav__en">Schema</span></button>
+            </nav>
+            <div class="topbar__right">
+              <span class="srcchip"><span class="dot"></span>数据源正常 · zgshige.cn</span>
+              <button class="btn" data-ver="care" style="font-size:12.5px;padding:6px 13px">关怀版</button>
+              <span class="avatar">北</span>
+            </div>
+          </header>
+
+          <div class="body">
+            <aside class="side">
+              <div class="side__head">
+                <span class="side__cat">我的作品</span>
+                <span class="side__sys">诗歌归档</span>
+              </div>
+              <nav class="side__nav">
+                <button class="side__item is-on" data-nav="lib">诗歌库<span class="side__num" id="navCount">0</span></button>
+                <button class="side__item" data-nav="logs">同步记录</button>
+                <button class="side__item" data-nav="schema">字段规则</button>
+                <button class="side__item" data-nav="export">导出中心</button>
+              </nav>
+              <div class="side__foot">
+                诗人 <span class="k">北彬</span><br>
+                主页 <span class="k">zgshige.cn/c/…20597947</span><br>
+                上次同步 <span class="k v" id="lastSync">—</span>
+              </div>
+            </aside>
+
+            <main class="main">
+
+              <!-- ============ 诗歌库 ============ -->
+              <section class="screen is-on" data-screen="lib">
+                <div class="pagehead">
+                  <div class="pagehead__main">
+                    <h1 class="pagehead__t">北彬诗歌集</h1>
+                    <div class="pagehead__d">手动触发一次更新，从中国诗歌网抓取你发布的全部作品，并按「标题 / 序 / 正文 / 注释」结构化入库。</div>
+                  </div>
+                  <div class="pagehead__acts">
+                    <button class="btn" data-act="export">导出 JSON</button>
+                    <button class="btn" data-nav="schema">字段规则</button>
+                    <button class="btn btn--primary" data-act="sync"><span class="btn__icon">↻</span>立即更新</button>
+                  </div>
+                </div>
+
+                <div class="kpis">
+                  <div class="kpi"><span class="kpi__blob"></span>
+                    <div class="kpi__label">作品总数</div>
+                    <div class="kpi__val" id="kpiTotal">0<em>首</em></div>
+                    <div class="kpi__foot">已全部结构化</div>
+                  </div>
+                  <div class="kpi"><span class="kpi__blob"></span>
+                    <div class="kpi__label">带序 / 题记</div>
+                    <div class="kpi__val" id="kpiPreface">0<em>首</em></div>
+                    <div class="kpi__foot" id="kpiPreFoot">序与题记统一成字段</div>
+                  </div>
+                  <div class="kpi"><span class="kpi__blob"></span>
+                    <div class="kpi__label">带注释</div>
+                    <div class="kpi__val" id="kpiNotes">0<em>首</em></div>
+                    <div class="kpi__foot">☆ ● ★ 等脚注已独立成字段</div>
+                  </div>
+                  <div class="kpi"><span class="kpi__blob"></span>
+                    <div class="kpi__label">旧体 / 现代</div>
+                    <div class="kpi__val" id="kpiGenre">0<em>首</em></div>
+                    <div class="kpi__foot" id="kpiGenreFoot">旧体 0 · 现代 0</div>
+                  </div>
+                </div>
+
+                <div class="filterbar">
+                  <div class="chips" id="chips">
+                    <button class="chip is-on" data-chip="all">全部<span class="chip__n" id="cAll">0</span></button>
+                    <button class="chip" data-chip="gu">旧体诗<span class="chip__n" id="cGu">0</span></button>
+                    <button class="chip" data-chip="xd">现代诗<span class="chip__n" id="cXd">0</span></button>
+                    <button class="chip" data-chip="preface">带序<span class="chip__n" id="cPre">0</span></button>
+                    <button class="chip" data-chip="notes">带注释<span class="chip__n" id="cNot">0</span></button>
+                    <button class="chip" data-chip="series">组诗<span class="chip__n" id="cSer">0</span></button>
+                    <button class="chip" data-chip="sections">带小节<span class="chip__n" id="cSec">0</span></button>
+                  </div>
+                  <div class="filterbar__sp"></div>
+                  <label class="search"><span class="search__icon">⌕</span>
+                    <input id="q" type="text" placeholder="搜标题 / 正文 / 序">
+                  </label>
+                </div>
+
+                <div class="card">
+                  <div class="tbl-wrap">
+                    <table class="tbl">
+                      <colgroup>
+                        <col style="width:630px"><col style="width:104px"><col style="width:80px"><col style="width:66px">
+                        <col style="width:132px"><col style="width:70px"><col style="width:86px"><col style="width:104px">
+                        <col style="width:168px"><col style="width:70px"><col style="width:104px"><col style="width:42px">
+                      </colgroup>
+                      <thead>
+                        <tr>
+                          <th>标题</th><th>体裁</th><th>序</th><th>注释</th><th>韵部</th><th>小节</th><th>正文</th>
+                          <th>结构化</th><th>发布时间</th><th>浏览</th><th>状态</th><th></th>
+                        </tr>
+                      </thead>
+                      <tbody id="tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="sumrow">
+                    <span>共 <b id="sumCount">0</b> 首</span>
+                    <span>旧体 <b id="sumGu">0</b></span>
+                    <span>现代 <b id="sumXd">0</b></span>
+                    <span>带序 <b id="sumPre">0</b></span>
+                    <span>带注释 <b id="sumNot">0</b></span>
+                    <span>带小节 <b id="sumSec">0</b></span>
+                    <span>本次新增 <b id="sumNew">0</b></span>
+                  </div>
+                  <div class="pager">
+                    <span id="pagerInfo">—</span>
+                    <div class="pager__pages" id="pagerPages"></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- ============ 字段规则 ============ -->
+              <section class="screen" data-screen="schema">
+                <div class="pagehead">
+                  <div class="pagehead__main">
+                    <h1 class="pagehead__t">字段规则</h1>
+                    <div class="pagehead__d">每首诗被拆成下面这些字段；来源都是详情页里可定位的节点，不靠正则硬猜。</div>
+                  </div>
+                  <div class="pagehead__acts">
+                    <button class="btn" data-nav="lib">← 回诗歌库</button>
+                  </div>
+                </div>
+
+                <div class="scards">
+                  <div class="scol">
+                    <div class="panel" style="flex:1">
+                      <div class="panel__h">
+                        <span class="panel__t">字段字典</span>
+                        <span class="panel__d">13 个结构化字段 · 全部来自详情页真实节点</span>
+                      </div>
+                      <div class="panel__b" style="display:flex;flex-direction:column">
+                        <table class="dict">
+                          <colgroup><col style="width:150px"><col style="width:104px"><col style="width:190px"><col></colgroup>
+                          <thead><tr><th>字段</th><th>类型</th><th>来源节点</th><th>示例 / 说明</th></tr></thead>
+                          <tbody id="dictBody"></tbody>
+                        </table>
+                        <div class="cover">
+                          <div class="cover__t">本次抓取的结构覆盖率 <span>分母 = 142 首</span></div>
+                          <div class="cover__row" id="coverRow"></div>
+                        </div>
+                        <div class="sample">
+                          <div class="sample__t">样例 <span id="sampleName">—</span></div>
+                          <pre id="sampleJson">—</pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="scol">
+                    <div class="panel" style="flex:0 0 auto">
+                      <div class="panel__h"><span class="panel__t">解析流水线</span><span class="panel__d">一次更新 = 5 步</span></div>
+                      <div class="panel__b">
+                        <div class="pipe">
+                          <div class="pstep"><div class="pstep__n">1</div><div class="pstep__t">列表页</div><div class="pstep__d">PageIndex 翻页取标题与详情链接</div></div>
+                          <div class="pstep"><div class="pstep__n">2</div><div class="pstep__t">详情页</div><div class="pstep__d">逐首抓 <code>h3 / signatureDiv / mwebfont / noteBox</code></div></div>
+                          <div class="pstep"><div class="pstep__n">3</div><div class="pstep__t">节点抽取</div><div class="pstep__d">按 DOM 节点取文本，不整页正则</div></div>
+                          <div class="pstep"><div class="pstep__n">4</div><div class="pstep__t">规则归一</div><div class="pstep__d">● 切分标题、判序位置、拆注释</div></div>
+                          <div class="pstep"><div class="pstep__n">5</div><div class="pstep__t">落库</div><div class="pstep__d">按 content_hash 去重，写 JSON</div></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="panel" style="flex:1">
+                      <div class="panel__h"><span class="panel__t">踩到的边界情形</span><span class="panel__d">这些坑决定了字段设计</span></div>
+                      <div class="panel__b">
+                        <div class="cases">
+                          <div class="case">
+                            <div class="case__t">序的位置不固定</div>
+                            <div class="case__d"><code>signatureDiv</code> 可能排在正文前，也可能排在正文后；用 DOM 顺序判定 <code>preface_position: before|after</code>，所以「序」和「题记」共用一个字段但保留位置。</div>
+                          </div>
+                          <div class="case">
+                            <div class="case__t">标题里带分类</div>
+                            <div class="case__d"><code>《沉香亭怀古●并序●七古》</code> 用 ● 切成 正题 / 并序标记 / 体裁；<code>《旅居●二首》</code> 切出组诗首数 <code>sequence_count=2</code>。</div>
+                          </div>
+                          <div class="case">
+                            <div class="case__t">异体括号</div>
+                            <div class="case__d">有页面用 <code>巜…》</code> 而不是 <code>《…》</code>，只认 《》 会漏标题；标题统一以页面 <code>h3</code> 为准，正文里的括号只作兜底。</div>
+                          </div>
+                          <div class="case">
+                            <div class="case__t">页码 ≠ 首数</div>
+                            <div class="case__d">列表 5 页各 30 条，按 URL 去重后只有 142 首（同首会重复出现）。所以「页数 × 每页条数」不能当作品总数，必须去重后再计数。</div>
+                          </div>
+                          <div class="case">
+                            <div class="case__t">题记与序是同一个字段</div>
+                            <div class="case__d">站点标签有时写「题记：」、有时写「序：」，都归到 <code>preface</code>，原始标签留在 <code>preface_label</code>，不拆成两个字段。</div>
+                          </div>
+                          <div class="case">
+                            <div class="case__t">小节标题的四种写法</div>
+                            <div class="case__d">纯小节名 <code>夜宿沪定</code>、序号 <code>一</code>/<code>（二）</code>、书名号 <code>〈晒厨〉</code>、序号+书名号 <code>二：〈泥盆栽葱〉</code>。全部归到 <code>sections[].title</code> / <code>label</code>，靠"短于主导句长且不成句"判定，避免把 <code>八旬老丈种桑麻</code> 里的"八"认成序号。</div>
+                          </div>
+                          <div class="case">
+                            <div class="case__t">小节里还有小序和脚注</div>
+                            <div class="case__d">《龙苍沟》第二节里夹着 <code>小序：同窗偕游龙苍沟…</code>，《厨间小趣》里有 <code>☆：时在辛丑九月初</code>。都挂到所属小节的 <code>preface</code> / <code>note</code>，不混进诗句。</div>
+                          </div>
+                          <div class="case">
+                            <div class="case__t">开头整段散文是序</div>
+                            <div class="case__d">有些诗（如《雨游草堂》）正文第一段是整段散文，后面还跟一行重复的《标题》。散文段落判为 <code>preface</code>，重复标题直接剔除，不然会被切成"两个小节"。</div>
+                          </div>
+                          <div class="case">
+                            <div class="case__t">栏目即体裁口径</div>
+                            <div class="case__d">站点用「每日好诗」投稿（旧体诗 / 现代诗）标注体裁，比按行长猜可靠，所以 <code>genre</code> 优先取栏目；有 14 首栏目未标注，落回行长推断并置空，不硬判。</div>
+                          </div>
+                          <div class="case">
+                            <div class="case__t">注释与韵部</div>
+                            <div class="case__d"><code>noteBox</code> 里是 ☆/●/★ 脚注，<code>mwebfont</code> 第二行是「平水●十灰」这类韵部标注——都不能混进正文，否则行长统计会失真。</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+            </main>
+          </div>
+        </div>
+
+        <!-- ================= 关怀版 ================= -->
+        <div class="care" id="careView">
+          <div class="care__wrap">
+            <div class="care__head">
+              <h1 class="care__title">北彬诗歌集</h1>
+              <div class="care__sub" id="careSub">中国诗歌网 · 共 0 首</div>
+              <div class="care__search">
+                <span class="care__sicon" aria-hidden="true">⌕</span>
+                <input id="careQ" type="text" placeholder="搜诗名或诗句" autocomplete="off" aria-label="搜索诗歌">
+                <button class="care__sclear" id="careClear" data-care-clear aria-label="清除搜索" hidden>✕</button>
+              </div>
+              <button class="care__switch" data-ver="full">切换完整版</button>
+            </div>
+
+            <div class="care__update">
+              <div class="care__ut">
+                <div class="care__ut-t">想看看有没有新写的诗？</div>
+                <div class="care__ut-d" id="careUpdTime">上次更新 —</div>
+              </div>
+              <button class="care__btn" data-act="care-sync">立即更新</button>
+            </div>
+
+            <div class="care__list" id="careList"></div>
+          </div>
+
+          <!-- 读诗 -->
+          <div class="care__read" id="careRead">
+            <div class="care__rbar">
+              <button class="care__back" data-care-back>← 返回列表</button>
+              <button class="care__back" data-care-share>生成图片</button>
+            </div>
+            <div class="care__paper" id="carePaper"></div>
+          </div>
+
+          <!-- 更新中 -->
+          <div class="care__upd" id="careUpd">
+            <div class="care__updbox">
+              <div class="care__updt" id="careUpdT">正在更新</div>
+              <div class="care__updd" id="careUpdD">从中国诗歌网取回新写的作品</div>
+              <div class="care__updbar"><i id="careUpdBar"></i></div>
+              <div class="care__updlog" id="careUpdLog">正在连接…</div>
+              <button class="care__btn" id="careUpdDone" data-care-closeupd style="margin-top:26px;display:none">好，知道了</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 更新弹层 -->
+        <div class="ovl" id="syncOvl">
+          <div class="modal">
+            <div class="modal__h">
+              <div class="modal__hd">
+                <h2 class="modal__t">更新数据</h2>
+                <p class="modal__d">从中国诗歌网重新拉取你的作品，并解析成结构化字段</p>
+              </div>
+              <button class="xbtn" data-close>✕</button>
+            </div>
+            <div class="modal__b">
+              <div class="modes" id="modes">
+                <button class="mode is-on" data-mode="incr">
+                  <span class="mode__t">增量同步</span>
+                  <span class="mode__d">按发布时间拉新增，读到上次同步过的那首就停</span>
+                </button>
+                <button class="mode" data-mode="full">
+                  <span class="mode__t">全量重建</span>
+                  <span class="mode__d">每首重抓重解析，改了旧稿也能发现（更慢）</span>
+                </button>
+              </div>
+              <div class="srcbox">
+                <span>诗人 <b id="srcPoet">北彬</b></span>
+                <span>翻页 <b id="srcPages">1 页</b></span>
+                <span>预计抓取 <b id="srcCount">3 首</b></span>
+                <span>水位 <b id="srcWatermark">—</b></span>
+              </div>
+              <div class="protohint">这是原型：这里的「开始更新」只播放演示动画，<b>不会真联网</b>。真更新请双击文件夹里的 <b>①更新诗歌库.command</b>。</div>
+              <div class="steps" id="steps">
+                <div class="step" data-step="0"><span class="step__dot"></span><span class="step__t">读取诗人主页与作品列表</span><span class="step__n"></span></div>
+                <div class="step" data-step="1"><span class="step__dot"></span><span class="step__t">抓取作品详情页</span><span class="step__n"></span></div>
+                <div class="step" data-step="2"><span class="step__dot"></span><span class="step__t">解析标题 / 序 / 正文 / 注释</span><span class="step__n"></span></div>
+                <div class="step" data-step="3"><span class="step__dot"></span><span class="step__t">去重合并并写入诗歌库</span><span class="step__n"></span></div>
+              </div>
+              <div class="bar"><div class="bar__in" id="barIn"></div></div>
+              <div class="log" id="log">
+                <div class="dim">等待开始…</div>
+              </div>
+            </div>
+            <div class="modal__f">
+              <button class="btn" data-close>取消</button>
+              <button class="btn btn--primary" data-act="run" id="runBtn">开始更新</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 详情抽屉 -->
+        <div class="ovl ovl--drawer" id="drawOvl">
+          <div class="drawer">
+            <div class="drawer__h">
+              <div class="drawer__t" id="dTitle">—</div>
+              <button class="xbtn" data-close>✕</button>
+            </div>
+            <div class="drawer__meta" id="dMeta" style="padding:0 20px 12px"></div>
+            <div class="tabs">
+              <button class="tab is-on" data-tab="detail">详情</button>
+              <button class="tab" data-tab="struct">结构化字段</button>
+              <button class="tab" data-tab="raw">原文对照</button>
+            </div>
+            <div class="drawer__b" id="dBody"></div>
+            <div class="drawer__f">
+              <button class="btn" data-act="share">生成图片</button>
+              <button class="btn" data-act="copy">复制 JSON</button>
+              <button class="btn btn--primary" data-act="open">查看原文</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ 生成分享图片 ============ -->
+        <div class="ovl" id="shareOvl">
+          <div class="sharebox">
+            <div class="sharebox__h">
+              <div class="sharebox__t">分享图片
+                <div class="sharebox__d" id="shareSub">长按图片可保存 · 适合发朋友圈</div>
+              </div>
+              <button class="xbtn" data-close>✕</button>
+            </div>
+            <div class="sharebox__b">
+              <img id="shareImg" alt="诗歌分享图">
+            </div>
+            <div class="sharebox__f">
+              <span class="sharebox__hint" id="shareHint"></span>
+              <button class="btn" data-close>关闭</button>
+              <button class="btn btn--primary" data-act="save-img">保存图片</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var POEMS = /*__POEMS__*/[];
+  var STATS = /*__STATS__*/{};
+  var PAGE_SIZE = 12;
+
+  var root = document.getElementById('proto-pc');
+  var $ = function(id){ return document.getElementById(id); };
+  var st = { chip:'all', q:'', page:1, sel:null, tab:'detail', newIds:{}, synced:false, mode:'incr' };
+
+  /* -------- 缩放引擎 -------- */
+  function isMobileView(){
+    return window.matchMedia('(max-width: 820px)').matches;
+  }
+
+  function fit(){
+    var wrap = root.querySelector('.pp-canvas-wrap');
+    var canvas = root.querySelector('.pp-canvas');
+    var inner = root.querySelector('.pp-inner');
+
+    if(isMobileView()){
+      // 移动端：取消 1920 画布缩放，按视口铺满，只跑关怀版
+      root.style.height = window.innerHeight + 'px';
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      inner.style.transform = 'none';
+      inner.style.width = '100%';
+      inner.style.height = '100%';
+      root.classList.add('is-ready');
+      var mobileQ = document.getElementById('careQ');
+      if(mobileQ) mobileQ.setAttribute('placeholder', '搜诗');
+      if(st.ver !== 'care') switchVer('care');
+      return;
+    }
+    inner.style.width = '';
+    inner.style.height = '';
+    var deskQ = document.getElementById('careQ');
+    if(deskQ) deskQ.setAttribute('placeholder', '搜诗名或诗句');
+    var rootH = window.innerHeight - root.getBoundingClientRect().top - 16;
+    root.style.height = Math.max(320, rootH) + 'px';
+    var w = wrap.clientWidth - 24, h = wrap.clientHeight - 24;
+    var k = Math.min(w/1920, h/1080);
+    canvas.style.width = Math.round(1920*k) + 'px';
+    canvas.style.height = Math.round(1080*k) + 'px';
+    inner.style.transform = 'scale(' + k + ')';
+    root.classList.add('is-ready');
+  }
+  var fitT;
+  function fitDebounced(){ clearTimeout(fitT); fitT = setTimeout(fit, 150); }
+
+  /* -------- 语义标签 -------- */
+  function tagOf(s){
+    var c='tn';
+    if(/异常|失败|缺失|错误|停用|驳回/.test(s)) c='tr';
+    else if(/待|部分|复核|解析中/.test(s)) c='ta';
+    else if(/同步中|抓取中|进行中/.test(s)) c='tb';
+    else if(/完成|已结构化|已入库|成功|新增/.test(s)) c='tg';
+    return '<span class="tag '+c+'">'+s+'</span>';
+  }
+
+  /* -------- 数据视图 -------- */
+  function match(p, chip){
+    if(chip==='gu') return p.genre==='旧体诗';
+    if(chip==='xd') return p.genre==='现代诗';
+    if(chip==='preface') return !!p.preface;
+    if(chip==='notes') return !!p.notes;
+    if(chip==='series') return !!p.seq;
+    if(chip==='sections') return !!(p.sections && p.sections.length);
+    return true;
+  }
+  function searchHit(p, q){
+    if(!q) return true;
+    q = q.toLowerCase();
+    if((p.title||'').toLowerCase().indexOf(q)>=0) return true;
+    if((p.preface||'').toLowerCase().indexOf(q)>=0) return true;
+    if((p.body||[]).join(' ').toLowerCase().indexOf(q)>=0) return true;
+    if((p.notes||'').toLowerCase().indexOf(q)>=0) return true;
+    return false;
+  }
+  function filtered(){
+    return POEMS.filter(function(p){ return match(p, st.chip) && searchHit(p, st.q); });
+  }
+
+  function completeness(p){
+    var n=0, t=4;
+    if(p.title) n++;
+    if(p.preface) n++;
+    if(p.body && p.body.length) n++;
+    if(p.notes || p.rhyme || p.form) n++;
+    return {n:n,t:t};
+  }
+  function dots(p){
+    var c = completeness(p), out='<span class="dots" title="结构化完整度 '+c.n+'/'+c.t+'">';
+    for(var i=0;i<c.t;i++) out += '<em class="'+(i<c.n?'on':'')+'"></em>';
+    return out+'</span>';
+  }
+  function statusOf(p){
+    if(!p.title) return '缺失';
+    if(!p.body || p.body.length<2) return '待复核';
+    return '已结构化';
+  }
+
+  function render(){
+    var rows = filtered();
+    var pages = Math.max(1, Math.ceil(rows.length/PAGE_SIZE));
+    if(st.page > pages) st.page = pages;
+    var start = (st.page-1)*PAGE_SIZE;
+    var slice = rows.slice(start, start+PAGE_SIZE);
+
+    var html = slice.map(function(p){
+      var isNew = !!st.newIds[p.id];
+      var stt = statusOf(p);
+      return '<tr data-id="'+p.id+'" class="'+(isNew?'row--new':'')+(st.sel===p.id?' is-sel':'')+'">'
+        + '<td><span class="td__title"><span class="txt">'+esc(p.title||'（无标题）')+'</span>'
+        + (p.segs && p.segs.length ? '<span class="td__sub">● '+esc(p.segs.join(' · '))+'</span>' : '')
+        + (isNew ? '<span class="tag tg">新增</span>' : '') + '</span></td>'
+        + '<td>'+(p.genre ? '<span class="tag '+(p.genre==='旧体诗'?'tp':'tn')+'">'+(p.genre==='旧体诗'?'旧体':'现代')+'</span>' : '<span class="td__empty">—</span>')+'</td>'
+        + '<td>'+(p.preface ? '<span class="tag tb">'+(p.preface_pos==='after'?'序·后':'序·前')+'</span>' : '<span class="td__empty">—</span>')+'</td>'
+        + '<td>'+(p.notes ? '<span class="tag ta">有</span>' : '<span class="td__empty">—</span>')+'</td>'
+        + '<td class="td__mono">'+(p.rhyme || '<span class="td__empty">—</span>')+'</td>'
+        + '<td>'+((p.sections && p.sections.length) ? '<span class="tag tb">'+p.sections.length+' 节</span>' : '<span class="td__empty">—</span>')+'</td>'
+        + '<td class="td__mono">'+p.lines+' 行</td>'
+        + '<td>'+dots(p)+'</td>'
+        + '<td class="td__mono">'+esc(p.date||'—')+'</td>'
+        + '<td class="td__mono">'+p.views+'</td>'
+        + '<td>'+tagOf(stt)+'</td>'
+        + '<td class="td__empty">›</td>'
+        + '</tr>';
+    }).join('');
+    $('tbody').innerHTML = html || '<tr><td colspan="12" style="text-align:center;color:#B7C1CE;height:180px">没有符合条件的作品</td></tr>';
+
+    $('pagerInfo').textContent = rows.length
+      ? '第 '+(start+1)+'–'+Math.min(start+PAGE_SIZE, rows.length)+' 条，共 '+rows.length+' 条'
+      : '共 0 条';
+
+    var pg = '<button class="pg" data-page="prev" '+(st.page<=1?'disabled':'')+'>‹</button>';
+    for(var i=1;i<=pages;i++){
+      if(pages>9 && i>2 && i<pages-1 && Math.abs(i-st.page)>1){
+        if(i===3) pg += '<span class="td__empty" style="padding:0 4px">…</span>';
+        continue;
+      }
+      pg += '<button class="pg '+(i===st.page?'is-on':'')+'" data-page="'+i+'">'+i+'</button>';
+    }
+    pg += '<button class="pg" data-page="next" '+(st.page>=pages?'disabled':'')+'>›</button>';
+    $('pagerPages').innerHTML = pg;
+
+    var cnt = {};
+    ['all','gu','xd','preface','notes','series','sections'].forEach(function(k){
+      cnt[k] = POEMS.filter(function(p){ return match(p,k); }).length;
+    });
+    $('cAll').textContent = cnt.all; $('cGu').textContent = cnt.gu; $('cXd').textContent = cnt.xd;
+    $('cPre').textContent = cnt.preface; $('cNot').textContent = cnt.notes; $('cSer').textContent = cnt.series;
+    $('cSec').textContent = cnt.sections;
+    $('navCount').textContent = cnt.all;
+
+    $('sumCount').textContent = rows.length;
+    $('sumGu').textContent = rows.filter(function(p){return p.genre==='旧体诗';}).length;
+    $('sumXd').textContent = rows.filter(function(p){return p.genre==='现代诗';}).length;
+    $('sumPre').textContent = rows.filter(function(p){return !!p.preface;}).length;
+    $('sumNot').textContent = rows.filter(function(p){return !!p.notes;}).length;
+    $('sumSec').textContent = rows.filter(function(p){return p.sections && p.sections.length;}).length;
+    $('sumNew').textContent = Object.keys(st.newIds).length;
+  }
+
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function initStats(){
+    $('kpiTotal').innerHTML = STATS.total + '<em>首</em>';
+    $('kpiPreface').innerHTML = STATS.preface + '<em>首</em>';
+    document.getElementById('kpiPreFoot').textContent = '正文前 ' + (STATS.pre_before||0) + ' · 正文后 ' + (STATS.pre_after||0);
+    $('kpiNotes').innerHTML = STATS.notes + '<em>首</em>';
+    $('kpiGenre').innerHTML = STATS.gu + ' / ' + STATS.xd;
+    $('kpiGenreFoot').textContent = '旧体 ' + STATS.gu + ' · 现代 ' + STATS.xd + (STATS.no_genre ? ' · 另有 ' + STATS.no_genre + ' 首栏目未标注' : '');
+    $('lastSync').textContent = STATS.synced || '—';
+    $('srcPoet').textContent = STATS.poet || '北彬';
+    $('srcCount').textContent = (STATS.total||0) + ' 首';
+  }
+
+  /* -------- 字段字典 -------- */
+  var DICT = [
+    ['title','string','h3','正题，去掉《》与 ● 后缀'],
+    ['title_segments','string[]','h3 中 ● 切分','如 ["并序","七古"]'],
+    ['form','string|null','● 段中的体裁词','七古 / 七绝 / 二首…'],
+    ['sequence_count','int|null','● 段「二首」','组诗首数'],
+    ['genre','string','面包屑栏目','旧体诗 / 现代诗（站点口径）'],
+    ['preface','string|null','.signatureBox','序 / 题记正文，换行保留'],
+    ['preface_position','before|after','DOM 顺序','序在正文前还是后'],
+    ['notes','string|null','.noteCon','☆ ● ★ 脚注，独立成字段'],
+    ['sections','object[]','正文分段 + 小节标题','组诗按二级标题切开：label/title/rhyme/lines'],
+    ['sections_confidence','string|null','切分校验','declared=与标题首数一致；heading=仅靠小节标题'],
+    ['body','string[]','.mwebfont 逐行','未切小节时的正文（切了就以 sections 为准）'],
+    ['stanzas','string[][]','正文空行','分段后的正文'],
+    ['rhyme_system','string|null','.mwebfont 韵部行','平水韵 · 十灰']
+  ];
+  function initDict(){
+    $('dictBody').innerHTML = DICT.map(function(d){
+      return '<tr><td><code>'+d[0]+'</code></td><td class="src">'+d[1]+'</td><td class="src">'+esc(d[2])+'</td><td>'+esc(d[3])+'</td></tr>';
+    }).join('');
+  }
+
+  function initCover(){
+    var items = [
+      {k:'带序 / 题记', v:STATS.preface},
+      {k:'带注释', v:STATS.notes},
+      {k:'带小节', v:STATS.sections},
+      {k:'体裁可判定', v:(STATS.gu||0)+(STATS.xd||0)},
+      {k:'组诗', v:STATS.series}
+    ];
+    $('coverRow').innerHTML = items.map(function(it){
+      var pct = Math.round(it.v / (STATS.total||1) * 100);
+      return '<div><div class="cov__l"><span>'+it.k+'</span><em>'+pct+'%</em></div>'
+        + '<div class="cov__bar"><div class="cov__in" style="width:'+pct+'%"></div></div></div>';
+    }).join('');
+    var sample = POEMS.filter(function(p){ return p.preface && p.body && p.body.length; })[0] || POEMS[0];
+    if(sample){
+      $('sampleName').textContent = '《' + sample.title + '》· ' + (sample.genre||'') + ' · ' + sample.lines + ' 行';
+      $('sampleJson').textContent = JSON.stringify({
+        title: sample.title,
+        title_segments: sample.segs,
+        genre: sample.genre,
+        form: sample.form || null,
+        preface: sample.preface,
+        preface_position: sample.preface_pos,
+        body: sample.body.slice(0,4).concat(sample.body.length>4 ? ['…共 '+sample.body.length+' 行'] : []),
+        notes: sample.notes,
+        rhyme_system: sample.rhyme || null,
+        sequence_count: sample.seq || null
+      }, null, 2);
+    }
+  }
+
+  /* -------- 抽屉 -------- */
+  function openDrawer(id){
+    var p = POEMS.filter(function(x){return x.id===id;})[0];
+    if(!p) return;
+    st.sel = id;
+    $('dTitle').textContent = '《' + (p.title||'') + '》';
+    var meta = [];
+    if(p.genre) meta.push(tagOf(p.genre));
+    if(p.form) meta.push('<span class="tag tn">形式 '+esc(p.form)+'</span>');
+    if(p.seq) meta.push('<span class="tag tp">组诗 '+p.seq+' 首</span>');
+    if(p.rhyme) meta.push('<span class="tag tb">'+esc(p.rhyme)+'</span>');
+    meta.push('<span class="tag tn">'+p.lines+' 行</span>');
+    meta.push('<span class="tag tn">'+esc(p.date||'')+'</span>');
+    meta.push('<span class="tag tn">浏览 '+p.views+'</span>');
+    $('dMeta').innerHTML = meta.join('');
+    st.tab = 'detail';
+    document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('is-on', t.dataset.tab==='detail'); });
+    // 部署版没有原始页面留档时，隐藏「原文对照」，避免空占位
+    var rawTab = document.querySelector('.tab[data-tab="raw"]');
+    if(rawTab) rawTab.style.display = (p.raw && p.raw.length) ? '' : 'none';
+    renderDrawer(p);
+    $('drawOvl').classList.add('is-on');
+    render();
+  }
+
+  function field(k, ty, v, badge, warn){
+    var body = v==null || v==='' ? '<div class="field__v empty">（空）</div>'
+      : '<div class="field__v">'+v+'</div>';
+    return '<div class="field"><div class="field__h"><span class="field__k">'+k+'</span>'
+      + '<span class="field__ty">'+ty+'</span>'
+      + (badge ? '<span class="field__badge'+(warn?' field__badge--warn':'')+'">'+badge+'</span>' : '')
+      + '</div>'+body+'</div>';
+  }
+
+  function renderSections(p){
+    return p.sections.map(function(s){
+      var head = '<div class="sec__h"><span class="sec__i">'+s.index+'</span>'
+        + (s.title ? '<span class="sec__t">'+esc(s.title)+'</span>' : '')
+        + (s.label ? '<span class="sec__l">序号 '+esc(s.label)+'</span>' : '')
+        + ((s.rhyme_short || s.rhyme) ? '<span class="tag tb">'+esc(s.rhyme_short || s.rhyme)+'</span>' : '')
+        + '</div>';
+      var pre = s.preface ? '<div class="sec__sub">小序：'+esc(s.preface).replace(/\n/g,'<br>')+'</div>' : '';
+      var note = s.note ? '<div class="sec__sub">注：'+esc(s.note).replace(/\n/g,'<br>')+'</div>' : '';
+      var body = '<div class="sec__b">'+s.lines.map(function(l){return esc(l);}).join('<br>')+'</div>';
+      return '<div class="sec">'+head+pre+note+body+'</div>';
+    }).join('');
+  }
+
+  function preBlock(p, label){
+    return '<div class="pv-pre"><span class="pv-pre__l">' + esc(label || '序') + '</span>'
+      + esc(p).replace(/\n/g, '<br>') + '</div>';
+  }
+
+  // 整段统一对齐：段内出现长句就整段左对齐，避免居中和左对齐混排
+  function blockClass(lines){
+    var max = 0;
+    (lines || []).forEach(function(l){ max = Math.max(max, (l || '').length); });
+    return max > 18 ? ' is-long' : '';
+  }
+
+  function renderPoemBody(p){
+    if(p.sections && p.sections.length){
+      return '<div class="pv-body">' + p.sections.map(function(s){
+        var head = '<div class="pv-sec__h">'
+          + (s.label ? '<span class="pv-sec__n">' + esc(s.label) + '</span>' : '')
+          + (s.title ? '<span class="pv-sec__t">' + esc(s.title) + '</span>' : '')
+          + ((s.rhyme_short || s.rhyme) ? '<span class="pv-sec__r">' + esc(s.rhyme_short || s.rhyme) + '</span>' : '')
+          + '</div>';
+        var pre = s.preface ? '<div class="pv-sec__pre">' + esc(s.preface).replace(/\n/g, '<br>') + '</div>' : '';
+        var lines = '<div class="pv-lines"><div class="pv-block' + blockClass(s.lines) + '">' + s.lines.map(function(l){
+          return '<div class="pv-line">' + esc(l) + '</div>'; }).join('') + '</div></div>';
+        return '<div class="pv-sec">' + head + pre + lines + '</div>';
+      }).join('<div class="pv-div">· · ·</div>') + '</div>';
+    }
+    var stanzas = (p.stanzas && p.stanzas.length) ? p.stanzas : [p.body || []];
+    return '<div class="pv-body">' + stanzas.map(function(st){
+      return '<div class="pv-stanza"><div class="pv-lines"><div class="pv-block' + blockClass(st) + '">' + st.map(function(l){
+        return '<div class="pv-line">' + esc(l) + '</div>'; }).join('') + '</div></div></div>';
+    }).join('') + '</div>';
+  }
+
+  function renderDetail(p){
+    var h = '<div class="pv">';
+    h += '<div class="pv-seal">诗</div>';
+    h += '<div class="pv-head"><h3 class="pv-title">' + esc(p.title || '（无标题）') + '</h3>'
+       + ((p.segs && p.segs.length) ? '<div class="pv-sub">' + esc(p.segs.join(' · ')) + '</div>' : '')
+       + '</div>';
+    if(p.preface && p.preface_pos !== 'after') h += preBlock(p.preface, p.preface_label);
+    h += renderPoemBody(p);
+    if(p.preface && p.preface_pos === 'after') h += preBlock(p.preface, p.preface_label);
+    if(p.notes){
+      h += '<div class="pv-notes"><div class="pv-notes__h">' + esc(p.notes_label || '注释') + '</div>'
+         + '<p>' + esc(p.notes).replace(/\n/g, '<br>') + '</p></div>';
+    }
+    h += '<div class="pv-foot">'
+       + '<span>栏目 <b>' + esc(p.column || '—') + '</b></span>'
+       + '<span>发布 <b>' + esc(p.date || '—') + '</b></span>'
+       + '<span>浏览 <b>' + p.views + '</b></span>'
+       + '<span>原文 <b>' + esc(p.url) + '</b></span>'
+       + '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  function renderDrawer(p){
+    var box = $('dBody');
+    if(st.tab==='detail'){
+      box.innerHTML = renderDetail(p);
+      return;
+    }
+    if(st.tab==='raw'){
+      var parts = p.raw || [];
+      var head = '<div style="font-size:12px;color:#7B8798;margin-bottom:10px">下面是详情页里被抽取的原始节点；「结构化字段」里的值就是由它们解析而来。</div>';
+      if(!parts.length){ box.innerHTML = head + '<pre class="raw">（本次原型未附原始片段）</pre>'; return; }
+      box.innerHTML = head + parts.map(function(n){
+        return '<div class="nodeblk"><div class="nodeblk__h"><span class="tag tb">'+esc(n.node)+'</span>'
+          + '<span class="nodeblk__l">'+esc(n.label)+'</span>'
+          + '<span class="nodeblk__n">'+ (n.html.length>=900?'已截断至 900 字符':'完整') +'</span></div>'
+          + '<pre class="raw">'+esc(n.html)+'</pre></div>';
+      }).join('');
+      return;
+    }
+    var stanzaHtml = (p.stanzas&&p.stanzas.length?p.stanzas:[p.body||[]]).map(function(s){
+      return '<div class="poemstanza">'+s.map(function(l){return '<span class="poemline">'+esc(l)+'</span>';}).join('')+'</div>';
+    }).join('');
+
+    box.innerHTML =
+      field('title','string', esc(p.title), 'h3 直取')
+      + field('title_segments','string[]', p.segs&&p.segs.length ? esc(p.segs.join(' · ')) : null, '● 切分')
+      + field('genre / form','string', (p.genre?'<span class="tag tp">'+p.genre+'</span> ':'')
+          + (p.form?'<span class="tag tn">'+esc(p.form)+'</span>':'')
+          + (p.rhyme?' <span class="tag tb">'+esc(p.rhyme)+'</span>':''), '栏目 + 标题')
+      + field('preface','string|null',
+          p.preface ? '<div class="prefaces">'+esc(p.preface).replace(/\n/g,'<br>')+'</div>' : null,
+          p.preface ? (p.preface_pos==='after'?'序 · 在正文后':'序 · 在正文前') : '未写序', !p.preface)
+      + (p.sections && p.sections.length
+          ? field('sections','array', renderSections(p), p.sections.length+' 节 · '+(p.sec_conf==='declared'?'与标题首数一致':'仅按小节标题切分'))
+          : field('body','string[]', stanzaHtml, p.lines+' 行 / '+((p.stanzas||[]).length)+' 段'))
+      + field('notes','string|null',
+          p.notes ? esc(p.notes).replace(/\n/g,'<br>') : null,
+          p.notes ? 'noteBox' : '无注释', !p.notes)
+      + field('source','object',
+          '<a style="color:#0B7A6E;text-decoration:none" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.url)+'</a><br>'
+          + '<span style="font-size:11.5px;color:#94A3B8">栏目：'+esc(p.column||'—')+' · content_hash 用于去重</span>',
+          '原文');
+  }
+
+  /* -------- toast -------- */
+  var toastT;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('is-on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ el.classList.remove('is-on'); }, 2100);
+  }
+
+  /* -------- 更新流程 -------- */
+  var running = false;
+  function logLine(text, cls){
+    var d = document.createElement('div');
+    d.className = cls || '';
+    var t = new Date();
+    var ts = ('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)+':'+('0'+t.getSeconds()).slice(-2);
+    d.textContent = '['+ts+'] '+text;
+    var lg = $('log');
+    lg.appendChild(d);
+    lg.scrollTop = lg.scrollHeight;
+  }
+  function setStep(i, state, note){
+    var s = document.querySelector('.step[data-step="'+i+'"]');
+    if(!s) return;
+    s.classList.toggle('is-run', state==='run');
+    s.classList.toggle('is-done', state==='done');
+    if(state==='done') s.querySelector('.step__dot').textContent = '✓';
+    if(note) s.querySelector('.step__n').textContent = note;
+  }
+  function setProgress(pct){ $('barIn').style.width = pct + '%'; }
+
+  function applyMode(){
+    var incr = st.mode === 'incr';
+    document.querySelectorAll('.mode').forEach(function(b){ b.classList.toggle('is-on', b.dataset.mode===st.mode); });
+    $('srcCount').textContent = incr ? '3 首' : (STATS.total||0) + ' 首';
+    $('srcPages').textContent = incr ? '1 页' : Math.max(1, Math.ceil((STATS.total||0)/30)) + ' 页';
+    if($('srcWatermark')) $('srcWatermark').textContent = incr ? (STATS.lastPublished || '—') : '全量';
+    document.querySelector('.step[data-step="1"] .step__t').textContent =
+      incr ? '抓取需要更新的作品详情' : '抓取全部作品详情';
+    document.querySelector('.step[data-step="2"] .step__t').textContent =
+      incr ? '解析标题 / 序 / 小节 / 正文 / 注释' : '解析全部作品的字段';
+  }
+
+  function openSync(){
+    if(running) return;
+    $('log').innerHTML = '<div class="dim">选择同步方式后点「开始更新」…</div>';
+    document.querySelectorAll('.step').forEach(function(s){
+      s.classList.remove('is-run','is-done');
+      s.querySelector('.step__dot').textContent = '';
+      s.querySelector('.step__n').textContent = '';
+    });
+    setProgress(0);
+    applyMode();
+    $('runBtn').disabled = false;
+    $('runBtn').textContent = '开始更新';
+    $('syncOvl').classList.add('is-on');
+  }
+
+  function startSync(){
+    if(running) return;
+    running = true;
+    $('runBtn').disabled = true;
+    $('runBtn').textContent = '更新中…';
+    $('log').innerHTML = '';
+
+    var total = STATS.total || 150;
+    var incr = st.mode === 'incr';
+    var fetchCount = incr ? 3 : total;
+    applyMode();
+    logLine('POST /zcms/poem/list?poetname=' + encodeURIComponent(STATS.poet||'北彬'), 'dim');
+    logLine('→ 手动触发一次更新（' + (incr ? '增量' : '全量') + '）', 'hi');
+
+    var t = 0;
+    var timer = setInterval(function(){
+      t += 1;
+      if(t === 2){ setStep(0,'run'); logLine('GET /zcms/poem/list?PageIndex=0  （0 基，第 1 页最新）'); }
+      if(t === 4){ setStep(0,'done', incr ? '1 页' : '6 页');
+        if(incr){
+          logLine('列表按发布时间倒序；水位 ' + (STATS.lastPublished||'—') + '，读到早于该日期即停', 'dim');
+          logLine('第 1 页命中 3 首新作品，其余 ' + (total-3) + ' 首已在库、不发请求', 'ok');
+        } else {
+          logLine('发现作品 '+total+' 首（去重后）', 'ok');
+        }
+        setStep(1,'run'); }
+      if(t === 6){ logLine('抓取详情 /c/2026-11-22/33943130.shtml …'); }
+      if(t === 8){ setStep(1,'done',fetchCount+'/'+fetchCount); logLine('抓取完成，0 失败（共发出 '+fetchCount+' 个请求）', 'ok'); setStep(2,'run'); }
+      if(t === 10){ logLine('抽取 h3 / signatureDiv / mwebfont / noteBox'); }
+      if(t === 12){ setStep(2,'done',fetchCount+'/'+fetchCount);
+        logLine('带序 '+STATS.preface+' 首 · 带小节 '+STATS.sections+' 首 · 带注释 '+STATS.notes+' 首', 'ok');
+        setStep(3,'run'); }
+      if(t === 14){ setStep(3,'done', total+' 首'); logLine('content_hash 去重：新增 3 首，其余无变化', 'ok'); }
+      if(t === 15){
+        clearInterval(timer);
+        setProgress(100);
+        running = false;
+        $('sumNew').textContent = '3';
+        var latest = POEMS.slice(0,3).map(function(p){ return p.id; });
+        latest.forEach(function(id){ st.newIds[id] = true; });
+        // 同步完回到「全部 + 第 1 页 + 清空搜索」，否则新增的诗可能被筛选挡住
+        st.chip = 'all'; st.q = ''; st.page = 1;
+        var qEl = $('q'); if(qEl) qEl.value = '';
+        document.querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('is-on', c.dataset.chip==='all'); });
+        setTimeout(function(){
+          $('syncOvl').classList.remove('is-on');
+          render();
+          toast(st.mode === 'incr'
+            ? '增量同步完成：新增 3 首，水位推进到 ' + (STATS.lastPublished||'—') + '（只发了 3 个详情请求）'
+            : '全量重建完成：' + total + ' 首已重新解析，其中新增 3 首');
+        }, 700);
+      }
+      if(t < 15) setProgress(Math.min(99, Math.round(t/15*100)));
+    }, 210);
+  }
+
+  /* ================= 关怀版 ================= */
+  var CARE_BATCH = 8;
+  st.ver = 'full';
+  st.careShown = CARE_BATCH;
+  st.careQ = '';
+
+  function switchVer(v){
+    st.ver = v;
+    var shell = root.querySelector('.shell');
+    var care = $('careView');
+    if(shell) shell.style.display = (v==='care') ? 'none' : '';
+    if(care) care.classList.toggle('is-on', v==='care');
+    ['syncOvl','drawOvl'].forEach(function(id){
+      var el = $(id); if(el) el.classList.remove('is-on');
+    });
+    if(v==='care'){
+      st.careShown = CARE_BATCH;
+  st.careQ = '';
+      renderCare({});
+      var cview = $('careView'); if(cview) cview.scrollTop = 0;
+    } else {
+      render();
+    }
+  }
+
+  function careMeta(p){
+    var bits = [];
+    if(p.genre) bits.push(p.genre);
+    if(p.seq) bits.push('组诗 ' + p.seq + ' 首');
+    bits.push(p.lines + ' 行');
+    bits.push((p.date || '').slice(0, 10));
+    return bits.join(' · ');
+  }
+
+  function carePreview(p){
+    if(p.preface) return p.preface;
+    var lines = (p.body || []).slice(0, 2);
+    return lines.join('\n');
+  }
+
+  function careMatches(p, q){
+    if(!q) return true;
+    var needle = q.toLowerCase();
+    var hay = [p.title, p.title_raw, p.preface, p.notes, (p.body || []).join(' '),
+               (p.column || ''), p.genre].join(' ').toLowerCase();
+    return hay.indexOf(needle) >= 0;
+  }
+
+  function careList(){
+    if(!st.careQ) return POEMS;
+    return POEMS.filter(function(p){ return careMatches(p, st.careQ); });
+  }
+
+  function careCardHtml(p){
+    return '<button class="care__card" data-care-id="' + p.id + '">'
+      + '<span class="care__c-t">' + esc(p.title || '（无标题）') + '</span>'
+      + '<span class="care__c-m">' + esc(careMeta(p)) + '</span>'
+      + '<span class="care__c-p">' + esc(carePreview(p)) + '</span>'
+      + '</button>';
+  }
+
+  function careFootHtml(shown, total, searching){
+    total = (typeof total === 'number') ? total : POEMS.length;
+    if(searching){
+      return '<div class="care__more">搜索到 ' + total + ' 首</div>';
+    }
+    return '<div class="care__more">' + (shown >= total
+        ? '已经到底了 · 共 ' + total + ' 首'
+        : '向下滑动，继续看后面的诗') + '</div>';
+  }
+
+  // opts.appendFrom：只追加这一批，不整体重绘（保证滚动位置不跳）
+  function renderCare(opts){
+    var listEl = $('careList');
+    if(!listEl) return;
+    var pool = careList();
+    var searching = !!st.careQ;
+    var shown = searching ? pool.length : Math.min(st.careShown || CARE_BATCH, pool.length);
+
+    $('careSub').textContent = searching
+      ? '搜索「' + st.careQ + '」· 找到 ' + pool.length + ' 首'
+      : '中国诗歌网 · 共 ' + POEMS.length + ' 首';
+    $('careUpdTime').textContent = '上次更新 ' + (STATS.synced || '—');
+    var clearBtn = $('careClear');
+    if(clearBtn) clearBtn.hidden = !searching;
+
+    if(searching && pool.length === 0){
+      listEl.innerHTML = '<div class="care__empty">没有找到包含「' + esc(st.careQ) + '」的诗<br>'
+        + '换个词试试，或清空搜索看全部 ' + POEMS.length + ' 首</div>';
+      if(!(opts && typeof opts.appendFrom === 'number')) listEl.scrollTop = 0;
+      return;
+    }
+
+    if(opts && typeof opts.appendFrom === 'number'){
+      var frag = pool.slice(opts.appendFrom, shown).map(careCardHtml).join('');
+      var old = listEl.querySelector('.care__more');
+      if(old) old.remove();
+      listEl.insertAdjacentHTML('beforeend', frag + careFootHtml(shown, searching ? pool.length : POEMS.length, searching));
+      return;
+    }
+
+    listEl.innerHTML = pool.slice(0, shown).map(careCardHtml).join('')
+      + careFootHtml(shown, searching ? pool.length : POEMS.length, searching);
+    listEl.scrollTop = 0;
+    var sc = isMobileView() ? $('careView') : null;
+    if(sc) sc.scrollTop = 0;
+  }
+
+  // 滚动容器：桌面是列表内滚动，移动端整页滚动
+  function careScroller(){
+    return isMobileView() ? $('careView') : $('careList');
+  }
+
+  // 向下滑动到底部时继续加载
+  function careScrollCheck(){
+    var sc = careScroller();
+    if(!sc || st.ver !== 'care' || st.careQ) return;
+    var total = careList().length;
+    if((st.careShown || 0) >= total) return;
+    if(sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 160){
+      var prev = st.careShown || CARE_BATCH;
+      st.careShown = Math.min(POEMS.length, prev + CARE_BATCH);
+      renderCare({ appendFrom: prev });
+    }
+  }
+
+  function openCarePoem(id){
+    var p = null;
+    for(var i=0;i<POEMS.length;i++){ if(POEMS[i].id===id){ p = POEMS[i]; break; } }
+    if(!p) return;
+    st.careSel = id;
+    var h = '<div class="care__pt">' + esc(p.title || '（无标题）') + '</div>';
+    h += '<div class="care__pm">' + esc(careMeta(p)) + '</div>';
+    if(p.preface && p.preface_pos !== 'after'){
+      h += '<div class="care__pre">' + esc(p.preface).replace(/\n/g,'<br>') + '</div>';
+    }
+    var blocks = (p.sections && p.sections.length)
+      ? p.sections.map(function(sec){
+          var head = '';
+          if(sec.label || sec.title){
+            head = '<div class="care__pm" style="margin:22px 0 12px;font-size:19px;color:#8A7F70">'
+              + esc([sec.label, sec.title].filter(Boolean).join(' ')) + '</div>';
+          }
+          return head + '<div>' + sec.lines.map(function(l){ return careLine(l); }).join('') + '</div>';
+        })
+      : ((p.stanzas && p.stanzas.length) ? p.stanzas : [p.body || []]).map(function(stn){
+          var max = 0;
+          stn.forEach(function(l){ max = Math.max(max, (l||'').length); });
+          var cls = max > 18 ? ' care__pline is-long' : ' care__pline';
+          return '<div style="margin-bottom:14px">' + stn.map(function(l){
+            return '<div class="' + cls.trim() + '">' + esc(l) + '</div>';
+          }).join('') + '</div>';
+        });
+    h += blocks.join('');
+    if(p.preface && p.preface_pos === 'after'){
+      h += '<div class="care__pre" style="margin-top:26px">' + esc(p.preface).replace(/\n/g,'<br>') + '</div>';
+    }
+    if(p.notes){
+      h += '<div class="care__notes">' + esc(p.notes_label || '注释') + '：' + esc(p.notes).replace(/\n/g,'<br>') + '</div>';
+    }
+    $('carePaper').innerHTML = h;
+    $('carePaper').scrollTop = 0;
+    $('careRead').classList.add('is-on');
+  }
+
+  function careLine(l){
+    var cls = (l||'').length > 18 ? 'care__pline is-long' : 'care__pline';
+    return '<div class="' + cls + '">' + esc(l) + '</div>';
+  }
+
+  function closeCareRead(){
+    var el = $('careRead'); if(el) el.classList.remove('is-on');
+  }
+
+  var careRunning = false;
+  function careSync(){
+    if(careRunning) return;
+    careRunning = true;
+    var ovl = $('careUpd'), bar = $('careUpdBar'), log = $('careUpdLog'),
+        t = $('careUpdT'), d = $('careUpdD'), done = $('careUpdDone');
+    ovl.classList.add('is-on');
+    bar.style.width = '0%';
+    t.textContent = '正在更新';
+    d.textContent = '从中国诗歌网取回新写的作品';
+    log.textContent = '正在连接…';
+    done.style.display = 'none';
+    if($('careUpdTime')) $('careUpdTime').textContent = '正在更新…';
+
+    var steps = ['正在连接中国诗歌网…', '正在读取作品列表…', '正在取回新作品…', '正在保存…'];
+    var i = 0;
+    var ti = setInterval(function(){
+      i++;
+      if(i <= steps.length){ log.textContent = steps[i-1]; bar.style.width = (i*22) + '%'; }
+      if(i > steps.length){
+        clearInterval(ti);
+        bar.style.width = '100%';
+        t.textContent = '更新完成';
+        d.textContent = '共 ' + POEMS.length + ' 首，暂时没有发现新作品';
+        log.textContent = '';
+        done.style.display = '';
+        if($('careUpdTime')) $('careUpdTime').textContent = '上次更新 ' + (STATS.synced || '—');
+        careRunning = false;
+      }
+    }, 420);
+  }
+
+  /* ================= 生成分享图片 ================= */
+  var SHARE_SERIF = '"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif';
+  var SHARE_SANS = '-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+  var shareCardCanvas = null;   // 当前生成好的 canvas
+  var shareCardPoem = null;
+
+  function wrapShare(ctx, text, maxW){
+    var out = [];
+    var chars = String(text || '').split('');
+    var cur = '';
+    for(var i = 0; i < chars.length; i++){
+      var test = cur + chars[i];
+      if(ctx.measureText(test).width > maxW && cur){
+        out.push(cur);
+        cur = chars[i];
+      } else {
+        cur = test;
+      }
+    }
+    if(cur) out.push(cur);
+    return out.length ? out : [''];
+  }
+
+  function buildShareCard(p){
+    var W = 1080, OUT = 26, PAD = 76;
+    var CW = W - OUT * 2, innerW = CW - PAD * 2;
+    var ink = '#22282F', sub = '#9A8F7C', softLine = '#E4D9C8', paper = '#FFFDF8';
+    var MIN_H = 1440, MAX_H = 2600;          // 控制在 1 : 2.4 以内，适合朋友圈
+
+    var probe = document.createElement('canvas').getContext('2d');
+    function font(weight, size, family){ return weight + ' ' + size + 'px ' + family; }
+
+    // ---------- 布局：给定字号，产出一份绘制指令 ----------
+    function layout(cfg, lineCap){
+      var ops = [];
+      var y = PAD + 104;
+      var seen = 0, clipped = false;
+
+      var tSize = cfg.titleSize, tLH = cfg.titleLH;
+      probe.font = font(700, tSize, SHARE_SERIF);
+      var titleLines = wrapShare(probe, p.title || '（无标题）', innerW - 40);
+      if(titleLines.length > 2){
+        tSize = Math.round(tSize * 0.82); tLH = Math.round(tLH * 0.82);
+        probe.font = font(700, tSize, SHARE_SERIF);
+        titleLines = wrapShare(probe, p.title || '', innerW - 40);
+      }
+      ops.push({ k:'title', y:y, lines:titleLines, size:tSize, lh:tLH });
+      ops.push({ k:'seal', y:y - 44 });
+      y += titleLines.length * tLH;
+
+      y += 30; ops.push({ k:'divider', y:y }); y += 38;
+      ops.push({ k:'meta', y:y }); y += 46;
+
+      if(p.preface && p.preface_pos !== 'after'){
+        probe.font = font(400, cfg.prefSize, SHARE_SERIF);
+        var pLines = wrapShare(probe, p.preface.replace(/\n/g, ' '), innerW - 66);
+        var pH = pLines.length * cfg.prefLH + 52;
+        y += 30;
+        ops.push({ k:'preface', y:y, lines:pLines, h:pH, size:cfg.prefSize, lh:cfg.prefLH });
+        y += pH;
+      }
+
+      y += 46;
+
+      var blocks = [];
+      if(p.sections && p.sections.length){
+        p.sections.forEach(function(sec){
+          blocks.push({
+            head: [sec.label, sec.title].filter(Boolean).join(' ') || null,
+            rhyme: sec.rhyme_short || sec.rhyme || null,
+            lines: sec.lines.slice()
+          });
+        });
+      } else {
+        var sts = (p.stanzas && p.stanzas.length) ? p.stanzas : [p.body || []];
+        sts.forEach(function(st){ blocks.push({ head:null, rhyme:null, lines:st.slice() }); });
+      }
+      var totalLines = 0;
+      blocks.forEach(function(b){ totalLines += b.lines.length; });
+
+      for(var i = 0; i < blocks.length; i++){
+        var b = blocks[i];
+        if(i > 0) y += cfg.stanzaGap;
+        if(b.head){ ops.push({ k:'sechead', y:y, head:b.head, rhyme:b.rhyme }); y += 80; }
+        var isLong = b.lines.some(function(l){ return (l || '').length > 18; });
+        var size = isLong ? cfg.longSize : cfg.bodySize;
+        var lh = isLong ? cfg.longLH : cfg.bodyLH;
+        var lines = b.lines.slice();
+        if(isFinite(lineCap) && seen + lines.length > lineCap){
+          lines = lines.slice(0, Math.max(0, lineCap - seen));
+          clipped = true;
+        }
+        if(lines.length){
+          ops.push({ k:'lines', y:y, lines:lines, size:size, lh:lh, long:isLong });
+          y += lines.length * lh;
+        }
+        seen += lines.length;
+        if(clipped) break;
+      }
+
+      if(clipped){
+        y += 26;
+        ops.push({ k:'clipnote', y:y, total:totalLines });
+        y += 34;
+      }
+
+      if(p.notes){
+        probe.font = font(400, cfg.noteSize, SHARE_SERIF);
+        var nLines = wrapShare(probe, p.notes.replace(/\n/g, ' '), innerW - 6);
+        y += 34;
+        ops.push({ k:'notediv', y:y }); y += 30;
+        ops.push({ k:'notelabel', y:y }); y += 40;
+        ops.push({ k:'notes', y:y, lines:nLines, size:cfg.noteSize, lh:cfg.noteLH });
+        y += nLines.length * cfg.noteLH;
+      }
+
+      y += 56;
+      ops.push({ k:'footdiv', y:y }); y += 40;
+      ops.push({ k:'foot', y:y }); y += 48;
+
+      return { ops:ops, bottom:y, totalLines:totalLines, clipped:clipped };
+    }
+
+    // ---------- 依次收缩，直到塞进 MAX_H ----------
+    var configs = [
+      { titleSize:62, titleLH:88, bodySize:40, bodyLH:80, longSize:32, longLH:60, prefSize:28, prefLH:48, noteSize:26, noteLH:44, stanzaGap:28 },
+      { titleSize:58, titleLH:80, bodySize:36, bodyLH:70, longSize:30, longLH:56, prefSize:27, prefLH:46, noteSize:25, noteLH:42, stanzaGap:24 },
+      { titleSize:54, titleLH:74, bodySize:32, bodyLH:62, longSize:28, longLH:52, prefSize:25, prefLH:44, noteSize:24, noteLH:40, stanzaGap:20 },
+      { titleSize:50, titleLH:68, bodySize:28, bodyLH:54, longSize:25, longLH:46, prefSize:24, prefLH:42, noteSize:23, noteLH:38, stanzaGap:16 },
+      { titleSize:46, titleLH:62, bodySize:24, bodyLH:46, longSize:22, longLH:40, prefSize:22, prefLH:38, noteSize:21, noteLH:36, stanzaGap:12 }
+    ];
+
+    var L = null, cfg = configs[0];
+    for(var ci = 0; ci < configs.length; ci++){
+      cfg = configs[ci];
+      L = layout(cfg, Infinity);
+      if(L.bottom + PAD <= MAX_H) break;
+    }
+    // 所有字号都放不下：用最小字号，二分找最多能放几行（页脚始终保留）
+    if(!L || L.bottom + PAD > MAX_H){
+      var lo = 0, hi = L.totalLines;
+      while(lo < hi){
+        var mid = Math.ceil((lo + hi) / 2);
+        var t = layout(cfg, mid);
+        if(t.bottom + PAD <= MAX_H) lo = mid; else hi = mid - 1;
+      }
+      L = layout(cfg, lo);
+    }
+
+    var H = Math.max(MIN_H, Math.min(MAX_H, Math.ceil(L.bottom + PAD)));
+    var offset = Math.max(0, (H - L.bottom - PAD) / 2);
+
+    // ---------- 绘制 ----------
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+
+    ctx.fillStyle = '#F5EFE3';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = paper;
+    ctx.fillRect(OUT, OUT, CW, H - OUT * 2);
+    ctx.strokeStyle = '#E8DCC4'; ctx.lineWidth = 3;
+    ctx.strokeRect(OUT + 1.5, OUT + 1.5, CW - 3, H - OUT * 2 - 3);
+    ctx.strokeStyle = '#F0E7D6'; ctx.lineWidth = 1;
+    ctx.strokeRect(OUT + 16.5, OUT + 16.5, CW - 33, H - OUT * 2 - 33);
+
+    ctx.fillStyle = '#DCD0B8';
+    [[0,2.6],[-17,1.7],[17,1.7]].forEach(function(d){
+      ctx.beginPath(); ctx.arc(W/2 + d[0], OUT + 46, d[1], 0, Math.PI*2); ctx.fill();
+    });
+
+    ctx.textBaseline = 'top';
+
+    L.ops.forEach(function(op){
+      var oy = op.y + offset;
+      if(op.k === 'seal'){
+        ctx.save();
+        ctx.translate(OUT + CW - PAD - 4, oy + 38);
+        ctx.rotate(-6 * Math.PI / 180);
+        ctx.globalAlpha = .92;
+        ctx.strokeStyle = '#A03B32'; ctx.lineWidth = 2.5;
+        ctx.strokeRect(-36, -36, 72, 72);
+        ctx.fillStyle = '#A03B32';
+        ctx.font = font(700, 40, SHARE_SERIF);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('诗', 0, 3);
+        ctx.restore();
+        ctx.textBaseline = 'top';
+      }
+      else if(op.k === 'title'){
+        ctx.textAlign = 'center'; ctx.fillStyle = ink;
+        ctx.font = font(700, op.size, SHARE_SERIF);
+        op.lines.forEach(function(l, i){ ctx.fillText(l, W/2, oy + i * op.lh); });
+      }
+      else if(op.k === 'divider'){
+        ctx.strokeStyle = softLine; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(W/2 - 82, oy); ctx.lineTo(W/2 + 82, oy); ctx.stroke();
+      }
+      else if(op.k === 'meta'){
+        var meta = [];
+        if(p.genre) meta.push(p.genre);
+        if(p.form) meta.push(p.form);
+        if(p.rhyme) meta.push(p.rhyme);
+        if(p.seq) meta.push('组诗 ' + p.seq + ' 首');
+        if(p.date) meta.push(p.date.slice(0, 10));
+        ctx.textAlign = 'center'; ctx.fillStyle = sub;
+        ctx.font = font(400, 25, SHARE_SANS);
+        ctx.fillText(meta.filter(Boolean).join('   ·   '), W/2, oy + 2);
+      }
+      else if(op.k === 'preface'){
+        var px = OUT + PAD;
+        ctx.fillStyle = '#FAF6EC';
+        ctx.fillRect(px, oy, innerW, op.h);
+        ctx.fillStyle = '#D9CDB8';
+        ctx.fillRect(px, oy, 4, op.h);
+        ctx.textAlign = 'left'; ctx.fillStyle = '#5B5348';
+        ctx.font = font(400, op.size, SHARE_SERIF);
+        op.lines.forEach(function(l, i){ ctx.fillText(l, px + 30, oy + 26 + i * op.lh); });
+      }
+      else if(op.k === 'sechead'){
+        ctx.textAlign = 'center'; ctx.fillStyle = '#8A7F70';
+        ctx.font = font(600, Math.max(22, cfg.bodySize - 8), SHARE_SERIF);
+        ctx.fillText(op.head, W/2, oy);
+        if(op.rhyme){
+          ctx.fillStyle = '#B4A791';
+          ctx.font = font(400, 21, SHARE_SANS);
+          ctx.fillText(op.rhyme, W/2, oy + Math.max(34, cfg.bodySize - 2));
+        }
+      }
+      else if(op.k === 'lines'){
+        ctx.fillStyle = ink;
+        ctx.font = font(400, op.size, SHARE_SERIF);
+        ctx.textAlign = 'center';
+        var yy = oy;
+        op.lines.forEach(function(l){
+          if(op.long){
+            wrapShare(ctx, l, innerW).forEach(function(seg){
+              ctx.fillText(seg, W/2, yy); yy += op.lh;
+            });
+          } else {
+            ctx.fillText(l, W/2, yy); yy += op.lh;
+          }
+        });
+      }
+      else if(op.k === 'clipnote'){
+        ctx.textAlign = 'center'; ctx.fillStyle = '#9A8F7C';
+        ctx.font = font(400, 24, SHARE_SANS);
+        ctx.fillText('…… 全文共 ' + op.total + ' 行，此处节选', W/2, oy);
+      }
+      else if(op.k === 'notediv'){
+        ctx.strokeStyle = '#EADFCB'; ctx.lineWidth = 1;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath(); ctx.moveTo(OUT + PAD, oy); ctx.lineTo(OUT + PAD + innerW, oy); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      else if(op.k === 'notelabel'){
+        ctx.textAlign = 'left'; ctx.fillStyle = '#9A8F7C';
+        ctx.font = font(600, 22, SHARE_SANS);
+        ctx.fillText('注释', OUT + PAD, oy);
+      }
+      else if(op.k === 'notes'){
+        ctx.textAlign = 'left'; ctx.fillStyle = '#6E6659';
+        ctx.font = font(400, op.size, SHARE_SERIF);
+        op.lines.forEach(function(l, i){ ctx.fillText(l, OUT + PAD, oy + i * op.lh); });
+      }
+      else if(op.k === 'footdiv'){
+        ctx.strokeStyle = '#EFE7D6'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(OUT + PAD, oy); ctx.lineTo(OUT + PAD + innerW, oy); ctx.stroke();
+      }
+      else if(op.k === 'foot'){
+        ctx.textAlign = 'left'; ctx.fillStyle = '#3A4453';
+        ctx.font = font(600, 28, SHARE_SERIF);
+        ctx.fillText('北彬诗歌集', OUT + PAD, oy);
+        var nameW = ctx.measureText('北彬诗歌集').width;
+        ctx.fillStyle = '#9A8F7C';
+        ctx.font = font(400, 21, SHARE_SANS);
+        ctx.fillText('· 中国诗歌网', OUT + PAD + nameW + 12, oy + 6);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#9A8F7C';
+        ctx.fillText('北彬', OUT + PAD + innerW, oy + 6);
+      }
+    });
+
+    return cv;
+  }
+
+  function openShare(p){
+    if(!p) return;
+    shareCardPoem = p;
+    shareCardCanvas = buildShareCard(p);
+    var url = shareCardCanvas.toDataURL('image/png');
+    $('shareImg').src = url;
+    $('shareSub').textContent = isMobileView() ? '长按图片可存到相册 · 也可以点保存' : '可直接保存为 PNG，适合发朋友圈';
+    $('shareHint').textContent = isMobileView() ? '手机端会用系统分享面板，可存到相册' : '保存时会弹出路径选择';
+    $('shareOvl').classList.add('is-on');
+  }
+
+  function shareFilename(p){
+    var t = (p && p.title ? p.title : '诗歌').replace(/[\\/:*?"<>|\s]/g, '');
+    return '北彬诗歌集-' + t + '.png';
+  }
+
+  function saveShareImage(){
+    if(!shareCardCanvas) return;
+    var poem = shareCardPoem;
+    shareCardCanvas.toBlob(function(blob){
+      if(!blob){ toast('生成图片失败，请重试'); return; }
+      var name = shareFilename(poem);
+      var file = null;
+      try{ file = new File([blob], name, {type:'image/png'}); }catch(e){ file = null; }
+
+      // 移动端优先：系统分享面板 -> 可「存储图像」到相册
+      if(isMobileView() && file && navigator.canShare && navigator.canShare({files:[file]})){
+        navigator.share({files:[file], title:'北彬诗歌集'}).then(function(){
+          toast('已打开系统分享，可存入相册');
+        }).catch(function(){
+          downloadBlob(blob, name, true);
+        });
+        return;
+      }
+
+      // PC：真正的「选择保存路径」
+      if(window.showSaveFilePicker){
+        window.showSaveFilePicker({
+          suggestedName: name,
+          types: [{description: 'PNG 图片', accept: {'image/png': ['.png']}}]
+        }).then(function(handle){
+          return handle.createWritable().then(function(w){
+            return w.write(blob).then(function(){ return w.close(); });
+          });
+        }).then(function(){
+          toast('已保存到所选位置');
+        }).catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          downloadBlob(blob, name, false);
+        });
+        return;
+      }
+
+      downloadBlob(blob, name, isMobileView());
+    }, 'image/png');
+  }
+
+  function downloadBlob(blob, name, mobile){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 3000);
+    toast(mobile ? '已下载；若没存上，可长按图片存到相册' : '已开始下载，请查看浏览器的下载目录');
+  }
+
+  /* -------- 事件委托 -------- */
+  root.addEventListener('click', function(e){
+    // 点遮罩空白处（不是弹层/抽屉本体）也关闭
+    if(e.target.classList && e.target.classList.contains('ovl')){
+      e.target.classList.remove('is-on');
+      return;
+    }
+    var t = e.target.closest('[data-nav],[data-act],[data-close],[data-chip],[data-page],[data-tab],[data-mode],[data-ver],[data-care-id],[data-care-back],[data-care-share],[data-care-closeupd],[data-care-clear],tr[data-id]');
+    if(!t) return;
+
+    if(t.dataset.ver){ switchVer(t.dataset.ver); return; }
+    if(t.hasAttribute('data-care-clear')){
+      st.careQ = '';
+      st.careShown = CARE_BATCH;
+      var qi = $('careQ'); if(qi) qi.value = '';
+      renderCare({});
+      return;
+    }
+    if(t.dataset.careId){ openCarePoem(t.dataset.careId); return; }
+    if(t.hasAttribute('data-care-back')){ closeCareRead(); return; }
+    if(t.hasAttribute('data-care-share')){
+      openShare(POEMS.filter(function(x){ return x.id === st.careSel; })[0]);
+      return;
+    }
+    if(t.hasAttribute('data-care-closeupd')){ $('careUpd').classList.remove('is-on'); return; }
+
+    if(t.hasAttribute('data-close')){
+      t.closest('.ovl').classList.remove('is-on');
+      return;
+    }
+
+    if(t.dataset.nav){
+      var n = t.dataset.nav;
+      if(n==='logs'){ toast('同步记录页不在本次原型范围，这里只做诗歌库与字段规则两页'); return; }
+      if(n==='export'){ toast('导出中心不在本次原型范围：导出 JSON 在页头按钮'); return; }
+      document.querySelectorAll('[data-nav]').forEach(function(b){
+        if(b.classList.contains('side__item') || b.classList.contains('sysnav__item')){
+          b.classList.toggle('is-on', b.dataset.nav===n);
+        }
+      });
+      document.querySelectorAll('.screen').forEach(function(s){
+        s.classList.toggle('is-on', s.dataset.screen===n);
+      });
+      return;
+    }
+
+    if(t.dataset.mode){
+      if(running) return;
+      st.mode = t.dataset.mode;
+      applyMode();
+      return;
+    }
+
+    if(t.dataset.chip){
+      st.chip = t.dataset.chip; st.page = 1;
+      document.querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('is-on', c.dataset.chip===st.chip); });
+      render();
+      return;
+    }
+
+    if(t.dataset.page){
+      var v = t.dataset.page;
+      var rows = filtered();
+      var pages = Math.max(1, Math.ceil(rows.length/PAGE_SIZE));
+      if(v==='prev') st.page = Math.max(1, st.page-1);
+      else if(v==='next') st.page = Math.min(pages, st.page+1);
+      else st.page = parseInt(v,10);
+      render();
+      return;
+    }
+
+    if(t.dataset.tab){
+      st.tab = t.dataset.tab;
+      document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('is-on', x.dataset.tab===st.tab); });
+      var p = POEMS.filter(function(x){return x.id===st.sel;})[0];
+      if(p){ renderDrawer(p); $('dBody').scrollTop = 0; }
+      return;
+    }
+
+    if(t.dataset.act){
+      var a = t.dataset.act;
+      if(a==='sync'){ openSync(); return; }
+      if(a==='care-sync'){ careSync(); return; }
+      if(a==='share'){
+        var ps = POEMS.filter(function(x){ return x.id===st.sel; })[0];
+        if(!ps){ toast('先打开一首诗'); return; }
+        openShare(ps); return;
+      }
+      if(a==='save-img'){ saveShareImage(); return; }
+      if(a==='run'){ startSync(); return; }
+      if(a==='export'){
+        var json = JSON.stringify(POEMS, null, 2);
+        try{ navigator.clipboard.writeText(json); toast('已复制 '+POEMS.length+' 首的结构化 JSON 到剪贴板'); }
+        catch(err){ toast('导出 '+POEMS.length+' 首：原型内不落盘，真实实现写 poems.json'); }
+        return;
+      }
+      if(a==='copy'){
+        var p2 = POEMS.filter(function(x){return x.id===st.sel;})[0];
+        if(p2){
+          try{ navigator.clipboard.writeText(JSON.stringify(p2,null,2)); toast('已复制这首的 JSON'); }
+          catch(err){ toast('已复制这首的 JSON'); }
+        }
+        return;
+      }
+      if(a==='open'){
+        var p3 = POEMS.filter(function(x){return x.id===st.sel;})[0];
+        toast(p3 ? '真实实现将打开 '+p3.url : '未选中作品');
+        return;
+      }
+      if(a==='bg'){ toast('已转为后台运行：可在「同步记录」查看进度'); return; }
+      return;
+    }
+
+    var tr = t.closest('tr[data-id]');
+    if(tr && tr.dataset.id){ openDrawer(tr.dataset.id); }
+  });
+
+  document.addEventListener('input', function(e){
+    if(e.target && e.target.id==='q'){
+      st.q = e.target.value.trim(); st.page = 1; render();
+      return;
+    }
+    if(e.target && e.target.id==='careQ'){
+      st.careQ = e.target.value.trim();
+      st.careShown = CARE_BATCH;
+      renderCare({});
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){
+      document.querySelectorAll('.ovl.is-on').forEach(function(o){ o.classList.remove('is-on'); });
+      closeCareRead();
+      var cu = $('careUpd'); if(cu && !careRunning) cu.classList.remove('is-on');
+    }
+  });
+
+  /* -------- boot -------- */
+  initStats();
+  initDict();
+  initCover();
+  applyMode();
+  switchVer('care');                 // 默认进关怀版
+  var careListEl = $('careList'), careRootEl = $('careView');
+  if(careListEl) careListEl.addEventListener('scroll', careScrollCheck);
+  if(careRootEl) careRootEl.addEventListener('scroll', careScrollCheck);
+  render();
+  fit();
+  requestAnimationFrame(fit);
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fitDebounced);
+  if(window.ResizeObserver){ new ResizeObserver(fitDebounced).observe(root); }
+  setTimeout(fit, 400);
+})();
+</script>
+</body>
+</html>

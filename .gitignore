@@ -1,0 +1,20 @@
+# 原始页面留档：18MB，没必要进仓库；本地重解析才用得到
+poems/raw/
+
+# 系统与编辑器杂物
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# 本地临时产物
+__pycache__/
+
+# 与诗集无关的个人文件，别推到公开仓库
+*.xlsx
+*.xls
+*.doc
+*.docx
+*.pdf
+2026年12月_个人时间分配甘特图.xlsx
