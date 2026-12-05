@@ -1623,13 +1623,9 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
     if($('catGu')) $('catGu').textContent = catCounts.gu;
     if($('catXd')) $('catXd').textContent = catCounts.xd;
 
-    var catName = st.careCat === 'gu' ? '旧体诗' : (st.careCat === 'xd' ? '现代诗' : '');
+    // 顶部始终是总诗歌数，不随筛选/搜索变化
     var numEl = $('careNum');
-    if(numEl){
-      numEl.textContent = searching
-        ? '· 找到 ' + pool.length + ' 首'
-        : (catName ? '· ' + catName + ' ' + pool.length + ' 首' : '· ' + POEMS.length + ' 首');
-    }
+    if(numEl) numEl.textContent = '· ' + POEMS.length + ' 首';
     var stEl = $('careStatus');
     // 精简为「更新时间：26-12-03 20:52」（年份去掉前两位）
     if(stEl) stEl.textContent = '更新时间：' + (STATS.synced ? STATS.synced.slice(2) : '—');
