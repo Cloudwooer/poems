@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>北彬诗歌集 · 北彬的诗</title>
-<meta name="description" content="北彬（中国诗歌网诗人）的诗歌全集，共 172 首：旧体诗与现代诗，含序、注释，可逐首阅读并生成分享图片。">
+<title>北彬的诗</title>
+<meta name="description" content="北彬的诗 · 172 首，中国诗歌网，共 172 首：旧体诗与现代诗，含序、注释，可逐首阅读并生成分享图片。">
 <meta name="theme-color" content="#FBF7F0">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="北彬诗歌集">
+<meta name="apple-mobile-web-app-title" content="北彬的诗">
 <meta property="og:type" content="website">
-<meta property="og:title" content="北彬诗歌集">
+<meta property="og:title" content="北彬的诗">
 <meta property="og:description" content="北彬的 172 首诗，随时翻阅。">
 <meta property="og:image" content="og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -198,7 +198,7 @@ body{background:#e9e9ec;font-family:-apple-system,BlinkMacSystemFont,"PingFang S
 }
 .care.is-on{display:flex}
 .care__wrap{width:1520px;margin:0 auto;height:100%;box-sizing:border-box;padding:40px 0 30px;display:flex;flex-direction:column;gap:24px}
-.care__head{display:flex;align-items:flex-end;gap:16px}
+.care__head{display:flex;flex:0 0 auto;align-items:flex-end;gap:16px}
 .care__title{font-family:"Songti SC","STSong","SimSun",serif;font-size:48px;font-weight:700;letter-spacing:5px;margin:0;line-height:1.1}
 .care__sub{font-size:17px;color:var(--c-sub);margin-bottom:9px}
 .care__search{display:flex;align-items:center;gap:9px;width:330px;height:54px;padding:0 14px;
@@ -216,7 +216,14 @@ body{background:#e9e9ec;font-family:-apple-system,BlinkMacSystemFont,"PingFang S
 .care__switch{margin-left:12px;height:54px;padding:0 26px;border:2px solid var(--c-line);background:#fff;border-radius:13px;
   font-family:inherit;font-size:18px;color:#3A332B;cursor:pointer;transition:background .15s,border-color .15s}
 .care__switch:hover{background:#FFF9EF;border-color:#D6C6AC}
-.care__update{display:flex;align-items:center;gap:24px;background:#fff;border:2px solid var(--c-line);border-radius:18px;padding:20px 28px}
+.care__cats{display:flex;gap:12px;flex:0 0 auto}
+.care__cat{flex:0 0 auto;min-width:168px;height:56px;padding:0 26px;border:2px solid var(--c-line);background:#fff;border-radius:14px;
+  font-family:inherit;font-size:19px;color:#3A332B;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .15s,border-color .15s,color .15s}
+.care__cat:hover{background:#FFF9EF;border-color:#D6C6AC}
+.care__cat.is-on{background:var(--c-accent);border-color:var(--c-accent);color:#fff;font-weight:600}
+.care__cat-n{font-size:14px;opacity:.7;font-variant-numeric:tabular-nums}
+.care__update{display:flex;flex:0 0 auto;align-items:center;gap:24px;background:#fff;border:2px solid var(--c-line);border-radius:18px;padding:20px 28px}
 .care__ut{flex:1;min-width:0}
 .care__ut-t{font-size:23px;font-weight:700;letter-spacing:.5px}
 .care__ut-d{font-size:16.5px;color:var(--c-sub);margin-top:6px}
@@ -282,7 +289,13 @@ body{background:#e9e9ec;font-family:-apple-system,BlinkMacSystemFont,"PingFang S
   .care__hint{font-size:14px}
   .care__empty{font-size:16px;padding:44px 16px}
   .care__switch{display:none}
+  .care__cats{gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .care__cat{flex:1 0 0;min-width:0;height:46px;padding:0 8px;font-size:15.5px;border-radius:11px;gap:5px}
+  .care__cat-n{font-size:12px}
   .care__update{flex-direction:column;align-items:stretch;gap:12px;padding:16px 16px 18px;border-radius:14px}
+  /* 移动端每天自动更新，不需要手动按钮 */
+  .care__update .care__btn{display:none}
+  .care__update .care__ut-t{font-size:16.5px}
   .care__ut-t{font-size:18px;line-height:1.4}
   .care__ut-d{font-size:14px;margin-top:4px}
   .care__btn{width:100%;height:56px;font-size:19px;min-width:0}
@@ -450,7 +463,7 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
             <div class="brand">
               <span class="brand__logo">诗</span>
               <span class="brand__txt">
-                <span class="brand__name">北彬诗歌集</span>
+                <span class="brand__name">北彬的诗</span>
                 <span class="brand__sub">POEM VAULT · 中国诗歌网归档</span>
               </span>
             </div>
@@ -490,7 +503,7 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
               <section class="screen is-on" data-screen="lib">
                 <div class="pagehead">
                   <div class="pagehead__main">
-                    <h1 class="pagehead__t">北彬诗歌集</h1>
+                    <h1 class="pagehead__t">北彬的诗</h1>
                     <div class="pagehead__d">手动触发一次更新，从中国诗歌网抓取你发布的全部作品，并按「标题 / 序 / 正文 / 注释」结构化入库。</div>
                   </div>
                   <div class="pagehead__acts">
@@ -680,7 +693,7 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
         <div class="care" id="careView">
           <div class="care__wrap">
             <div class="care__head">
-              <h1 class="care__title">北彬诗歌集</h1>
+              <h1 class="care__title">北彬的诗</h1>
               <div class="care__sub" id="careSub">中国诗歌网 · 共 0 首</div>
               <div class="care__search">
                 <span class="care__sicon" aria-hidden="true">⌕</span>
@@ -690,9 +703,15 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
               <button class="care__switch" data-ver="full">切换完整版</button>
             </div>
 
+            <div class="care__cats" id="careCats">
+              <button class="care__cat is-on" data-care-cat="all">全部<span class="care__cat-n" id="catAll">0</span></button>
+              <button class="care__cat" data-care-cat="gu">旧体诗<span class="care__cat-n" id="catGu">0</span></button>
+              <button class="care__cat" data-care-cat="xd">现代诗<span class="care__cat-n" id="catXd">0</span></button>
+            </div>
+
             <div class="care__update">
               <div class="care__ut">
-                <div class="care__ut-t">想看看有没有新写的诗？</div>
+                <div class="care__ut-t" id="careUpdTitle">想看看有没有新写的诗？</div>
                 <div class="care__ut-d" id="careUpdTime">上次更新 —</div>
               </div>
               <button class="care__btn" data-act="care-sync">立即更新</button>
@@ -848,6 +867,8 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
       root.classList.add('is-ready');
       var mobileQ = document.getElementById('careQ');
       if(mobileQ) mobileQ.setAttribute('placeholder', '搜诗');
+      var mTitle = document.getElementById('careUpdTitle');
+      if(mTitle) mTitle.textContent = '每天自动更新';
       if(st.ver !== 'care') switchVer('care');
       return;
     }
@@ -855,6 +876,8 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
     inner.style.height = '';
     var deskQ = document.getElementById('careQ');
     if(deskQ) deskQ.setAttribute('placeholder', '搜诗名或诗句');
+    var dTitle = document.getElementById('careUpdTitle');
+    if(dTitle) dTitle.textContent = '想看看有没有新写的诗？';
     var rootH = window.innerHeight - root.getBoundingClientRect().top - 16;
     root.style.height = Math.max(320, rootH) + 'px';
     var w = wrap.clientWidth - 24, h = wrap.clientHeight - 24;
@@ -1317,6 +1340,7 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
   st.ver = 'full';
   st.careShown = CARE_BATCH;
   st.careQ = '';
+  st.careCat = 'all';
 
   function switchVer(v){
     st.ver = v;
@@ -1330,6 +1354,7 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
     if(v==='care'){
       st.careShown = CARE_BATCH;
   st.careQ = '';
+  st.careCat = 'all';
       renderCare({});
       var cview = $('careView'); if(cview) cview.scrollTop = 0;
     } else {
@@ -1360,9 +1385,17 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
     return hay.indexOf(needle) >= 0;
   }
 
+  function careInCat(p, cat){
+    if(!cat || cat === 'all') return true;
+    if(cat === 'gu') return p.genre === '旧体诗';
+    if(cat === 'xd') return p.genre === '现代诗';
+    return true;
+  }
+
   function careList(){
-    if(!st.careQ) return POEMS;
-    return POEMS.filter(function(p){ return careMatches(p, st.careQ); });
+    return POEMS.filter(function(p){
+      return careInCat(p, st.careCat) && careMatches(p, st.careQ);
+    });
   }
 
   function careCardHtml(p){
@@ -1391,9 +1424,25 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
     var searching = !!st.careQ;
     var shown = searching ? pool.length : Math.min(st.careShown || CARE_BATCH, pool.length);
 
+    // 分类按钮状态与计数
+    var catCounts = { all: POEMS.length, gu: 0, xd: 0 };
+    POEMS.forEach(function(p){
+      if(p.genre === '旧体诗') catCounts.gu++;
+      else if(p.genre === '现代诗') catCounts.xd++;
+    });
+    document.querySelectorAll('.care__cat').forEach(function(b){
+      b.classList.toggle('is-on', b.dataset.careCat === st.careCat);
+    });
+    if($('catAll')) $('catAll').textContent = catCounts.all;
+    if($('catGu')) $('catGu').textContent = catCounts.gu;
+    if($('catXd')) $('catXd').textContent = catCounts.xd;
+
+    var catName = st.careCat === 'gu' ? '旧体诗' : (st.careCat === 'xd' ? '现代诗' : '');
     $('careSub').textContent = searching
       ? '搜索「' + st.careQ + '」· 找到 ' + pool.length + ' 首'
-      : '中国诗歌网 · 共 ' + POEMS.length + ' 首';
+      : (catName
+          ? catName + ' · 共 ' + pool.length + ' 首'
+          : '中国诗歌网 · 共 ' + POEMS.length + ' 首');
     $('careUpdTime').textContent = '上次更新 ' + (STATS.synced || '—');
     var clearBtn = $('careClear');
     if(clearBtn) clearBtn.hidden = !searching;
@@ -1790,8 +1839,8 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
       else if(op.k === 'foot'){
         ctx.textAlign = 'left'; ctx.fillStyle = '#3A4453';
         ctx.font = font(600, 28, SHARE_SERIF);
-        ctx.fillText('北彬诗歌集', OUT + PAD, oy);
-        var nameW = ctx.measureText('北彬诗歌集').width;
+        ctx.fillText('北彬的诗', OUT + PAD, oy);
+        var nameW = ctx.measureText('北彬的诗').width;
         ctx.fillStyle = '#9A8F7C';
         ctx.font = font(400, 21, SHARE_SANS);
         ctx.fillText('· 中国诗歌网', OUT + PAD + nameW + 12, oy + 6);
@@ -1816,7 +1865,7 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
 
   function shareFilename(p){
     var t = (p && p.title ? p.title : '诗歌').replace(/[\\/:*?"<>|\s]/g, '');
-    return '北彬诗歌集-' + t + '.png';
+    return '北彬的诗-' + t + '.png';
   }
 
   function saveShareImage(){
@@ -1830,7 +1879,7 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
 
       // 移动端优先：系统分享面板 -> 可「存储图像」到相册
       if(isMobileView() && file && navigator.canShare && navigator.canShare({files:[file]})){
-        navigator.share({files:[file], title:'北彬诗歌集'}).then(function(){
+        navigator.share({files:[file], title:'北彬的诗'}).then(function(){
           toast('已打开系统分享，可存入相册');
         }).catch(function(){
           downloadBlob(blob, name, true);
@@ -1876,12 +1925,23 @@ pre.raw{margin:0;background:#0F1724;color:#A9B8CC;border-radius:9px;padding:12px
       e.target.classList.remove('is-on');
       return;
     }
-    var t = e.target.closest('[data-nav],[data-act],[data-close],[data-chip],[data-page],[data-tab],[data-mode],[data-ver],[data-care-id],[data-care-back],[data-care-share],[data-care-closeupd],[data-care-clear],tr[data-id]');
+    var t = e.target.closest('[data-nav],[data-act],[data-close],[data-chip],[data-page],[data-tab],[data-mode],[data-ver],[data-care-id],[data-care-back],[data-care-share],[data-care-closeupd],[data-care-clear],[data-care-cat],tr[data-id]');
     if(!t) return;
 
     if(t.dataset.ver){ switchVer(t.dataset.ver); return; }
+    if(t.dataset.careCat){
+      if(t.dataset.careCat === st.careCat) return;
+      st.careCat = t.dataset.careCat;
+      st.careShown = CARE_BATCH;
+      st.careQ = '';
+      var cq = $('careQ'); if(cq) cq.value = '';
+      renderCare({});
+      var cv = $('careView'); if(cv) cv.scrollTop = 0;
+      return;
+    }
     if(t.hasAttribute('data-care-clear')){
       st.careQ = '';
+  st.careCat = 'all';
       st.careShown = CARE_BATCH;
       var qi = $('careQ'); if(qi) qi.value = '';
       renderCare({});

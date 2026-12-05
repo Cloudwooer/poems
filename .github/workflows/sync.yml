@@ -4,6 +4,13 @@ on:
   schedule:
     # 每天 06:00（北京时间）= 22:00 UTC 前一天
     - cron: '0 22 * * *'
+  # 你推代码到 main 时自动重新部署（GITHUB_TOKEN 的推送不会触发，所以不会形成循环）
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - '北彬诗歌集.html'
+      - 'og.png'
   workflow_dispatch:
     inputs:
       mode:
@@ -33,12 +40,14 @@ jobs:
           python-version: '3.11'
 
       - name: 抓取并解析（不保存原始页面）
+        if: github.event_name != 'push'
         run: python3 zgshige_sync.py --mode "${{ inputs.mode || 'incremental' }}" --no-raw
 
       - name: 重新生成页面
         run: python3 build_prototype.py
 
       - name: 提交数据与页面
+        if: github.event_name != 'push'
         run: |
           git config user.name  'poem-bot'
           git config user.email 'actions@users.noreply.github.com'
