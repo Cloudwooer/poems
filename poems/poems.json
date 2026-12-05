@@ -2,19 +2,23 @@
   "source": "中国诗歌网",
   "poet": "北彬",
   "homepage": "https://www.zgshige.cn/zcms/poem/list?SiteID=122&poetname=%E5%8C%97%E5%BD%AC&articleID=20597947&articleContributeUID=396832&catalogID=15111&PageIndex=1",
-  "scraped_at": "2026-12-03T20:52:09+08:00",
+  "scraped_at": "2026-12-05T06:22:37+08:00",
   "count": 172,
   "sync_state": {
     "last_published": "2026-11-24",
-    "last_sync_at": "2026-12-03T20:52:09+08:00"
+    "last_sync_at": "2026-12-05T06:22:37+08:00"
   },
   "failed": [],
   "sync_report": {
-    "mode": "reparse-local",
-    "scraped_at": "2026-12-03T20:52:09+08:00",
-    "reparsed": 172,
-    "changed": 4,
-    "no_raw": 0
+    "mode": "incremental",
+    "scraped_at": "2026-12-05T06:22:37+08:00",
+    "listed": 60,
+    "fetched": 0,
+    "reused": 60,
+    "added": 0,
+    "updated": 0,
+    "failed": 0,
+    "vanished": []
   },
   "poems": [
     {
