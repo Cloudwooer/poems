@@ -1,10 +1,10 @@
 {
   "mode": "incremental",
-  "scraped_at": "2026-12-07T06:36:48+08:00",
+  "scraped_at": "2026-12-08T06:51:29+08:00",
   "listed": 60,
-  "fetched": 0,
-  "reused": 60,
-  "added": 0,
+  "fetched": 1,
+  "reused": 59,
+  "added": 1,
   "updated": 0,
   "failed": 0,
   "vanished": []
