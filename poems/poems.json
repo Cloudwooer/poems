@@ -2,25 +2,97 @@
   "source": "中国诗歌网",
   "poet": "北彬",
   "homepage": "https://www.zgshige.cn/zcms/poem/list?SiteID=122&poetname=%E5%8C%97%E5%BD%AC&articleID=20597947&articleContributeUID=396832&catalogID=15111&PageIndex=1",
-  "scraped_at": "2026-12-20T06:18:25+08:00",
-  "count": 173,
+  "scraped_at": "2026-12-21T06:31:36+08:00",
+  "count": 174,
   "sync_state": {
-    "last_published": "2026-12-07",
-    "last_sync_at": "2026-12-20T06:18:25+08:00"
+    "last_published": "2026-12-20",
+    "last_sync_at": "2026-12-21T06:31:36+08:00"
   },
   "failed": [],
   "sync_report": {
     "mode": "incremental",
-    "scraped_at": "2026-12-20T06:18:25+08:00",
+    "scraped_at": "2026-12-21T06:31:36+08:00",
     "listed": 60,
-    "fetched": 0,
-    "reused": 60,
-    "added": 0,
+    "fetched": 1,
+    "reused": 59,
+    "added": 1,
     "updated": 0,
     "failed": 0,
     "vanished": []
   },
   "poems": [
+    {
+      "id": "34126430",
+      "schema_version": 5,
+      "url": "https://www.zgshige.cn/c/2026-12-20/34126430.shtml",
+      "title": "走婚桥一一泸沽湖",
+      "title_raw": "走婚桥一一泸沽湖●摩梭人",
+      "title_segments": [
+        "摩梭人"
+      ],
+      "subtitle": "摩梭人",
+      "form": null,
+      "form_inferred": null,
+      "rhyme_system": null,
+      "rhyme_bu": null,
+      "sequence_count": null,
+      "has_preface_flag": false,
+      "preface": null,
+      "preface_label": null,
+      "preface_position": null,
+      "notes": null,
+      "notes_label": null,
+      "sections": [],
+      "sections_confidence": null,
+      "body": [
+        "白云千里",
+        "连着金色的草海",
+        "风吹草低",
+        "摇出摩梭人幽会的船……",
+        "傍晚的薄雾",
+        "漫盖了長長的走婚桥",
+        "我在桥上呆望：",
+        "阿夏羞涩的微笑●",
+        "还在水的那 边……",
+        "●：阿夏：摩梭语中意为：永远的情人。"
+      ],
+      "stanzas": [
+        [
+          "白云千里",
+          "连着金色的草海",
+          "风吹草低",
+          "摇出摩梭人幽会的船……"
+        ],
+        [
+          "傍晚的薄雾",
+          "漫盖了長長的走婚桥",
+          "我在桥上呆望：",
+          "阿夏羞涩的微笑●",
+          "还在水的那 边……"
+        ],
+        [
+          "●：阿夏：摩梭语中意为：永远的情人。"
+        ]
+      ],
+      "line_count": 10,
+      "line_lengths": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        13
+      ],
+      "genre": "现代诗",
+      "genre_source": "column",
+      "author": "北彬",
+      "published_at": "2026-12-20T17:50:00+08:00",
+      "views": 0,
+      "column": "“每日好诗”投稿（现代诗）",
+      "scraped_at": "2026-12-21T06:31:36+08:00",
+      "content_hash": "9555e39d6d25e157",
+      "list_title": "走婚桥一一泸沽湖●摩梭人"
+    },
     {
       "id": "34072584",
       "schema_version": 5,
